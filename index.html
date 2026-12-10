@@ -69,13 +69,36 @@ h1{margin:0}
 .line i{position:absolute;inset:0 auto 0 0;background:var(--violet);transition:width .6s}
 .theme{position:absolute;top:16px;right:max(5vw,16px);width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0;z-index:3;transition:transform .3s}
 .theme:hover{transform:rotate(-15deg)}
-.langsw{position:absolute;top:16px;right:calc(max(5vw,16px) + 56px);height:46px;display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--ink);border-radius:999px;background:var(--card);z-index:3}
+.langsw{height:46px;display:inline-flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--ink);border-radius:999px;background:var(--card);z-index:3}
 .langsw button{border:0;background:none;color:var(--soft);font:500 14px/1 Jost,system-ui,sans-serif;letter-spacing:.04em;height:36px;min-width:40px;padding:0 10px;border-radius:999px;cursor:pointer}
 .langsw button:hover{color:var(--ink)}
 .langsw button[aria-pressed=true]{background:var(--violet);color:#fff}
 .theme svg{width:24px;height:24px}
-.theme .sun{display:none}
-.isdark .theme .sun{display:inline}.isdark .theme .moonI{display:none}
+.theme svg.gear{transition:transform .5s}
+.theme[aria-expanded=true] svg.gear{transform:rotate(90deg)}
+.sets{position:absolute;top:72px;right:max(5vw,16px);width:min(360px,calc(100vw - 32px));background:var(--card);border:1px solid var(--ink);padding:18px 20px 20px;z-index:50;box-shadow:0 30px 60px -30px #2a123666;display:none;animation:pop .25s ease-out}
+@keyframes pop{from{transform:translateY(-8px)}}
+.sets.show{display:block}
+.sets h3{font:italic 500 28px/1 "Cormorant Garamond",Georgia,serif;margin:0 0 6px;color:var(--rose);display:flex;justify-content:space-between;align-items:center}
+.sets .x{border:0;background:none;font:400 26px/1 Jost,sans-serif;color:var(--soft);width:40px;height:40px;padding:0}
+.sets .x:hover{color:var(--ink)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--hair)}
+.srow>span{font-size:15px;font-weight:500}
+.sw{position:relative;width:52px;height:30px;border-radius:99px;border:1px solid var(--ink);background:var(--bg);padding:0;flex:none;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform .25s,background .25s}
+.sw[aria-checked=true]{background:var(--violet);border-color:var(--violet)}
+.sw[aria-checked=true]::after{transform:translateX(22px);background:#fff}
+.smsg{padding:12px 0 0;border-top:1px solid var(--hair)}
+.smsg>span{font-size:15px;font-weight:500;display:block}
+.smsg small{display:block;color:var(--soft);font-size:13px;margin:2px 0 8px}
+.smsg form{display:flex;gap:8px;border-bottom:1px solid var(--ink)}
+.smsg input{flex:1;border:0;background:none;padding:8px 0;outline:0;font-size:15px}
+.smsg form button{border:0;background:none;color:var(--violet);font-size:24px;width:36px;padding:0}
+.smsg ul{list-style:none;margin:8px 0 0;padding:0;max-height:180px;overflow:auto}
+.smsg li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--hair);font:italic 17px/1.3 "Cormorant Garamond",Georgia,serif}
+.smsg li span{flex:1}
+.smsg li button{border:0;background:none;color:var(--soft);font-size:18px;width:30px;height:30px;padding:0}
+.smsg li.none{color:var(--soft);border:0}
 .catcol{width:100%;max-width:270px;text-align:center}
 .catname{display:inline-block;margin:2px auto 0;min-width:8em;padding:4px 14px 5px;font:italic 500 22px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink);border-bottom:1px dashed var(--rule);outline:none;cursor:text;overflow-wrap:anywhere}
 .catname:empty::before{content:attr(data-ph);color:var(--soft);opacity:.75}
@@ -273,8 +296,17 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 </head>
 <body>
 <header class="band plate">
- <div class="langsw" id="langSw" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button><button type="button" data-lang="mix" aria-pressed="false">Mix</button></div>
- <button class="theme" id="themeBtn" type="button" aria-label="Switch to night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#ffd84d"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><g class="moonI"><path d="M15.5 3.6A8.6 8.6 0 1 0 20.4 15 7 7 0 0 1 15.5 3.6Z" fill="currentColor"/><path d="M19 4.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5Z" fill="#ffd84d"/></g></svg></button>
+ <button class="theme" id="setBtn" type="button" aria-expanded="false" aria-controls="sets" aria-label="Settings"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2" fill="#ffd84d"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+ <div class="sets" id="sets" role="dialog" aria-labelledby="setsTitle">
+  <h3><span id="setsTitle" data-i18n="setTitle">Settings</span><button class="x" id="setsClose" type="button" aria-label="Close">×</button></h3>
+  <div class="srow"><span data-i18n="setNight">Night mode</span><button class="sw" id="darkSw" type="button" role="switch" aria-checked="false" aria-label="Night mode"></button></div>
+  <div class="srow"><span data-i18n="setLang">Language</span><div class="langsw" id="langSw" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button><button type="button" data-lang="mix" aria-pressed="false">Mix</button></div></div>
+  <div class="srow"><span data-i18n="setSound">Purr sound</span><button class="sw" id="soundSw" type="button" role="switch" aria-checked="true"></button></div>
+  <div class="smsg"><span data-i18n="setMsgs">My messages for the cats</span><small data-i18n="setMsgsHint">Write what you want to hear. The cats will say it to you now and then.</small>
+   <form id="msgForm"><input id="msgIn" maxlength="90" autocomplete="off" data-i18n-ph="msgPh" placeholder="e.g. You are stronger than you think" aria-label="New message for the cats"><button type="submit" aria-label="Add message">+</button></form>
+   <ul id="msgList"></ul>
+  </div>
+ </div>
  <div class="wrap head">
   <div class="catcol">
   <div class="moon" id="moonBox" role="button" tabindex="0" aria-label="Pet the cat">
@@ -467,7 +499,14 @@ const STATIC={
  note2:{en:'Each column is one day: its height is how many tasks you planned, the fill is how many you finished.',fr:'Chaque colonne est un jour : sa hauteur montre combien de tâches tu as prévues, le remplissage combien tu en as terminé.'},
  foot:{en:'Calerit, made for a sparkly end of 2026.',fr:'Calerit, fait pour une fin 2026 pleine d’étoiles.'},
  undo:{en:'Undo',fr:'Annuler'},
- catPh:{en:'give me a name',fr:'donne-moi un nom'}
+ catPh:{en:'give me a name',fr:'donne-moi un nom'},
+ setTitle:{en:'Settings',fr:'Réglages'},
+ setNight:{en:'Night mode',fr:'Mode nuit'},
+ setLang:{en:'Language',fr:'Langue'},
+ setSound:{en:'Purr sound',fr:'Son du ronron'},
+ setMsgs:{en:'My messages for the cats',fr:'Mes messages pour les chats'},
+ setMsgsHint:{en:'Write what you want to hear. The cats will say it to you now and then.',fr:'Écris ce que tu as envie d’entendre. Les chats te le diront de temps en temps.'},
+ msgPh:{en:'e.g. You are stronger than you think',fr:'ex. Tu es plus forte que tu ne le crois'}
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -688,13 +727,14 @@ function petIt(){
  heart();
  if(cat.mode!=='sit')mode('sit',5000);else cat.until=Math.max(cat.until,t+3500);
  pet.classList.add('happy','purring');clearTimeout(petIt.h);petIt.h=setTimeout(()=>pet.classList.remove('happy','purring'),1500);
- if(t-(petIt.snd||0)>2600){petIt.snd=t;purrSound();say(pickL(PURR))}
+ if(t-(petIt.snd||0)>2600){petIt.snd=t;purrSound();say(mine()||pickL(PURR))}
 }
 pet.addEventListener('click',petIt);
 pet.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')petIt()});
+const mine=()=>{const m=state.msgs||[];return m.length&&Math.random()<.5?m[Math.floor(Math.random()*m.length)]:null};
 function chatter(){
  if(!cat.off&&cat.mode!=='sleep'&&!document.hidden){
-  say(Math.random()<.75?coach():pickL(LINES),4200);
+  say(mine()||(Math.random()<.75?coach():pickL(LINES)),4200);
  }
  setTimeout(chatter,rnd(22000,40000));
 }
@@ -760,6 +800,7 @@ function pulse(cls,ms){moon.classList.add(cls);setTimeout(()=>moon.classList.rem
 addEventListener('pointermove',e=>{const r=moonBox.getBoundingClientRect();moon.classList.toggle('perk',Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height*.45))<r.width*.75)},{passive:true});
 let actx;
 function purrSound(){
+ if(state.soundOff)return;
  try{
   actx=actx||new (window.AudioContext||window.webkitAudioContext)();
   const sr=actx.sampleRate,len=sr*2.2,buf=actx.createBuffer(1,len,sr),d=buf.getChannelData(0);
@@ -770,15 +811,15 @@ function purrSound(){
  }catch(e){}
 }
 function petMoon(){
- pulse('purr',2400);purrSound();sayMoon(coach(),5500);
+ pulse('purr',2400);purrSound();sayMoon(mine()||coach(),5500);
  const r=moonBox.getBoundingClientRect();
  for(let i=0;i<4;i++)setTimeout(()=>heart(r.left+r.width*rnd(.35,.65),innerHeight-r.top-r.height*rnd(.3,.45)),i*140);
 }
 moonBox.addEventListener('click',petMoon);
 {
- const root=document.documentElement,btn=$('themeBtn'),mq=matchMedia('(prefers-color-scheme: dark)');
+ const root=document.documentElement,btn=$('darkSw'),mq=matchMedia('(prefers-color-scheme: dark)');
  const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
- const sync=()=>{const d=isDark();root.classList.toggle('isdark',d);btn.setAttribute('aria-label',d?'Switch to day mode':'Switch to night mode')};
+ const sync=()=>{const d=isDark();root.classList.toggle('isdark',d);btn.setAttribute('aria-checked',d)};
  if(state.theme)root.dataset.theme=state.theme;
  sync();mq.addEventListener('change',sync);
  const themeWatch=new MutationObserver(sync);themeWatch.observe(root,{attributes:true,attributeFilter:['data-theme']});
@@ -927,18 +968,37 @@ footMsg();
  renderLists();
 }
 
+// ---- settings panel ----
+{
+ const sb=$('setBtn'),sp=$('sets');
+ const open=v=>{sp.classList.toggle('show',v);sb.setAttribute('aria-expanded',v)};
+ sb.addEventListener('click',e=>{e.stopPropagation();open(!sp.classList.contains('show'))});
+ $('setsClose').addEventListener('click',()=>{open(false);sb.focus()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&sp.classList.contains('show')){open(false);sb.focus()}});
+ addEventListener('pointerdown',e=>{if(sp.classList.contains('show')&&!sp.contains(e.target)&&!sb.contains(e.target))open(false)});
+ const snd=$('soundSw');
+ const syncSnd=()=>snd.setAttribute('aria-checked',!state.soundOff);
+ snd.addEventListener('click',()=>{state.soundOff=!state.soundOff;save();syncSnd();if(!state.soundOff){purrSound();pulse('purr',2400)}});
+ syncSnd();
+ const ml=$('msgList');
+ hooks.renderMsgs=()=>{const m=state.msgs||[];ml.innerHTML=m.length?m.map((t,i)=>`<li><span>“${esc(t)}”</span><button type="button" data-i="${i}" aria-label="${tr({en:'Delete message',fr:'Supprimer le message'})}">×</button></li>`).join(''):`<li class="none">${tr({en:'No messages yet.',fr:'Pas encore de messages.'})}</li>`};
+ $('msgForm').addEventListener('submit',e=>{e.preventDefault();const i=$('msgIn'),v=i.value.trim();if(!v)return;state.msgs=state.msgs||[];state.msgs.push(v.slice(0,90));save();hooks.renderMsgs();i.value='';sayMoon(v,5000)});
+ ml.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.msgs.splice(+b.dataset.i,1);save();hooks.renderMsgs()});
+ hooks.renderMsgs();
+}
 // ---- language switcher ----
 function applyLang(){
  document.documentElement.lang=LANG==='fr'?'fr':'en';
  document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=tr(STATIC[el.dataset.i18n])});
  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=tr(STATIC[el.dataset.i18nPh])});
  $('catName').dataset.ph=tr(STATIC.catPh);
+ $('setBtn').setAttribute('aria-label',tr(STATIC.setTitle));
  document.querySelectorAll('#langSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
 }
 $('langSw').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.dataset.lang===LANG)return;
  LANG=b.dataset.lang;state.lang=LANG;save();
- applyLang();render();hooks.renderLists&&hooks.renderLists();showCat();footMsg();
+ applyLang();render();hooks.renderLists&&hooks.renderLists();hooks.renderMsgs&&hooks.renderMsgs();showCat();footMsg();
  sayMoon(tr({en:'English it is!',fr:'Va pour le français !',mix:'Un peu de tout, yallah!'}),3000);
 });
 applyLang();
