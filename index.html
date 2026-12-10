@@ -69,6 +69,10 @@ h1{margin:0}
 .line i{position:absolute;inset:0 auto 0 0;background:var(--violet);transition:width .6s}
 .theme{position:absolute;top:16px;right:max(5vw,16px);width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0;z-index:3;transition:transform .3s}
 .theme:hover{transform:rotate(-15deg)}
+.langsw{position:absolute;top:16px;right:calc(max(5vw,16px) + 56px);height:46px;display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--ink);border-radius:999px;background:var(--card);z-index:3}
+.langsw button{border:0;background:none;color:var(--soft);font:500 14px/1 Jost,system-ui,sans-serif;letter-spacing:.04em;height:36px;min-width:40px;padding:0 10px;border-radius:999px;cursor:pointer}
+.langsw button:hover{color:var(--ink)}
+.langsw button[aria-pressed=true]{background:var(--violet);color:#fff}
 .theme svg{width:24px;height:24px}
 .theme .sun{display:none}
 .isdark .theme .sun{display:inline}.isdark .theme .moonI{display:none}
@@ -269,6 +273,7 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 </head>
 <body>
 <header class="band plate">
+ <div class="langsw" id="langSw" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button><button type="button" data-lang="mix" aria-pressed="false">Mix</button></div>
  <button class="theme" id="themeBtn" type="button" aria-label="Switch to night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#ffd84d"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><g class="moonI"><path d="M15.5 3.6A8.6 8.6 0 1 0 20.4 15 7 7 0 0 1 15.5 3.6Z" fill="currentColor"/><path d="M19 4.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5Z" fill="#ffd84d"/></g></svg></button>
  <div class="wrap head">
   <div class="catcol">
@@ -345,7 +350,7 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
   </div>
   <div class="ttl">
    <h1><span class="sr">Calerit</span><canvas id="hearts" aria-hidden="true"></canvas></h1>
-   <p class="slogan">A little list a day, and a cat who believes in you.</p>
+   <p class="slogan" data-i18n="slogan">A little list a day, and a cat who believes in you.</p>
   </div>
  </div>
 </header>
@@ -356,28 +361,28 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
   <div class="bar">
    <h2 id="cheer">Yallah, let's make today count</h2>
    <div class="tools">
-    <button class="lnk" id="goToday" type="button">Jump to today</button>
+    <button class="lnk" id="goToday" type="button" data-i18n="goToday">Jump to today</button>
     <button class="lnk" id="hidePast" type="button" aria-pressed="false">Hide past days</button>
     <button class="lnk" id="catToggle" type="button" aria-pressed="true">Send kitty to nap</button>
    </div>
   </div>
   <div class="month-stats">
    <div class="stats">
-    <div class="stat"><b id="sLeft">22</b><span>days left in December</span></div>
-    <div class="stat r"><b id="sDone">0</b><span>tasks done</span></div>
-    <div class="stat v"><b id="sStreak">0</b><span>day streak</span></div>
-    <div class="stat"><b id="sPct">0%</b><span>of the month</span><div class="line"><i id="mPct" style="width:0"></i></div></div>
+    <div class="stat"><b id="sLeft">22</b><span data-i18n="sLeft">days left in December</span></div>
+    <div class="stat r"><b id="sDone">0</b><span data-i18n="sDone">tasks done</span></div>
+    <div class="stat v"><b id="sStreak">0</b><span data-i18n="sStreak">day streak</span></div>
+    <div class="stat"><b id="sPct">0%</b><span data-i18n="sPct">of the month</span><div class="line"><i id="mPct" style="width:0"></i></div></div>
    </div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note">Double-click a task to edit it. Your tasks are saved in this browser on this device.</p>
+  <p class="note" data-i18n="note1">Double-click a task to edit it. Your tasks are saved in this browser on this device.</p>
  </div>
 </section>
 
 <section class="band lists" id="lists">
  <div class="wrap">
-  <div class="bar"><h2>My lists, <i>named by you</i></h2></div>
-  <form class="newlist" id="newList"><input id="newListName" placeholder="Name a new list" aria-label="Name of the new list" maxlength="40" autocomplete="off"><button type="submit">Create list</button></form>
+  <div class="bar"><h2 data-i18n="lists">My lists, <i>named by you</i></h2></div>
+  <form class="newlist" id="newList"><input id="newListName" placeholder="Name a new list" data-i18n-ph="newList" aria-label="Name of the new list" maxlength="40" autocomplete="off"><button type="submit" data-i18n="createList">Create list</button></form>
   <div class="grid" id="listGrid"></div>
  </div>
 </section>
@@ -386,16 +391,16 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
  <div class="wrap">
   <div class="bar">
    <h2 id="chartTitle">Your December, <i>day by day</i></h2>
-   <div class="legend"><span><i style="background:#ffe773"></i>Done</span><span><i style="background:#ff9cc3"></i>Whole day done</span><span><i style="border:1px solid #f7eefc88"></i>Planned</span></div>
+   <div class="legend"><span><i style="background:#ffe773"></i><em data-i18n="lgDone" style="font-style:normal">Done</em></span><span><i style="background:#ff9cc3"></i><em data-i18n="lgFull" style="font-style:normal">Whole day done</em></span><span><i style="border:1px solid #f7eefc88"></i><em data-i18n="lgPlan" style="font-style:normal">Planned</em></span></div>
   </div>
   <div class="bars" id="bars"></div>
   <div class="dl" id="dlabels"></div>
-  <p class="note">Each column is one day: its height is how many tasks you planned, the fill is how many you finished.</p>
+  <p class="note" data-i18n="note2">Each column is one day: its height is how many tasks you planned, the fill is how many you finished.</p>
  </div>
 </section>
 </main>
 
-<footer class="band foot"><b id="footMsg">Almost there, the year is nearly done.</b>Calerit, made for a sparkly end of 2026.</footer>
+<footer class="band foot"><b id="footMsg">Almost there, the year is nearly done.</b><span data-i18n="foot">Calerit, made for a sparkly end of 2026.</span></footer>
 
 <button class="pet" id="pet" type="button" aria-label="Pet the cat">
  <svg viewBox="0 0 120 84" aria-hidden="true"><g class="bodyb">
@@ -433,15 +438,37 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
   <p id="pMsg">Day complete.</p>
  </div>
 </div>
-<div class="toast" id="toast" role="status"><span id="tMsg">Task deleted</span><button id="undo" type="button">Undo</button></div>
+<div class="toast" id="toast" role="status"><span id="tMsg">Task deleted</span><button id="undo" type="button" data-i18n="undo">Undo</button></div>
 
 <script>
 {
 const KEY='mon-decembre-2026-v1';
 const YEAR=2026,FIRST=10,LAST=31;
-const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const CHEERS=['Mabrouk','Bravo 3lik','Tbarkallah','Magnifique','Zwin bzaf','Chapeau'];
-const MSGS=['Every box ticked. Tu gères.','Khdma zwina. Rest well tonight.','Another star for your streak.','The cat is very proud of you.'];
+// ---- language: en = English, fr = Français, mix = English with French and Darija ----
+let LANG='mix';
+const tr=o=>o[LANG]!==undefined?o[LANG]:o.en;
+const pickL=o=>{const a=tr(o);return a[Math.floor(Math.random()*a.length)]};
+const WDS={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],fr:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi']};
+const wdName=n=>tr(WDS)[new Date(YEAR,11,n).getDay()];
+const CHEERS={en:['Congrats','Well done','Amazing','Wonderful','So proud','Hats off'],fr:['Félicitations','Bravo','Magnifique','Superbe','Chapeau','Génial'],mix:['Mabrouk','Bravo 3lik','Tbarkallah','Magnifique','Zwin bzaf','Chapeau']};
+const MSGS={en:['Every box ticked. You’ve got this.','Great work. Rest well tonight.','Another star for your streak.','The cat is very proud of you.'],fr:['Toutes les cases cochées. Tu gères.','Beau travail. Repose-toi bien ce soir.','Une étoile de plus pour ta série.','Le chat est très fier de toi.'],mix:['Every box ticked. Tu gères.','Khdma zwina. Rest well tonight.','Another star for your streak.','The cat is very proud of you.']};
+const STATIC={
+ slogan:{en:'A little list a day, and a cat who believes in you.',fr:'Une petite liste par jour, et un chat qui croit en toi.'},
+ goToday:{en:'Jump to today',fr:'Aller à aujourd’hui'},
+ sLeft:{en:'days left in December',fr:'jours restants en décembre'},
+ sDone:{en:'tasks done',fr:'tâches faites'},
+ sStreak:{en:'day streak',fr:'jours d’affilée'},
+ sPct:{en:'of the month',fr:'du mois'},
+ note1:{en:'Double-click a task to edit it. Your tasks are saved in this browser on this device.',fr:'Double-clique sur une tâche pour la modifier. Tes tâches sont enregistrées dans ce navigateur, sur cet appareil.'},
+ lists:{en:'My lists, <i>named by you</i>',fr:'Mes listes, <i>nommées par toi</i>'},
+ newList:{en:'Name a new list',fr:'Nomme une nouvelle liste'},
+ createList:{en:'Create list',fr:'Créer la liste'},
+ lgDone:{en:'Done',fr:'Fait'},lgFull:{en:'Whole day done',fr:'Journée complète'},lgPlan:{en:'Planned',fr:'Prévu'},
+ note2:{en:'Each column is one day: its height is how many tasks you planned, the fill is how many you finished.',fr:'Chaque colonne est un jour : sa hauteur montre combien de tâches tu as prévues, le remplissage combien tu en as terminé.'},
+ foot:{en:'Calerit, made for a sparkly end of 2026.',fr:'Calerit, fait pour une fin 2026 pleine d’étoiles.'},
+ undo:{en:'Undo',fr:'Annuler'},
+ catPh:{en:'give me a name',fr:'donne-moi un nom'}
+};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=d=>`${YEAR}-12-${String(d).padStart(2,'0')}`;
@@ -452,6 +479,7 @@ const numW=['zero','one','two','three','four','five','six','seven','eight','nine
 
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){state=null}
+if(state&&state.lang)LANG=state.lang;
 if(!state||!state.days){
  state={days:{},hidePast:false};
  const t=Math.min(Math.max(todayNum,FIRST),LAST);
@@ -463,7 +491,7 @@ if(!state||!state.days){
 }
 let nextId=Date.now();
 const hooks={};
-const dueOpts=v=>days.map(n=>`<option value="${n}" ${v===n?'selected':''}>due ${WD[new Date(YEAR,11,n).getDay()].slice(0,3)} ${n}</option>`).join('');
+const dueOpts=v=>days.map(n=>`<option value="${n}" ${v===n?'selected':''}>${tr({en:'due',fr:'pour'})} ${wdName(n).slice(0,3)} ${n}</option>`).join('');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const list=d=>state.days[key(d)]||(state.days[key(d)]=[]);
 const full=d=>{const l=state.days[key(d)]||[];return l.length>0&&l.every(x=>x.done)};
@@ -471,19 +499,19 @@ const sealPath='M15 1c1 8 3 11 14 14-11 3-13 6-14 14-1-8-3-11-14-14C12 12 14 9 1
 
 function card(d){
  const l=list(d),dn=l.filter(x=>x.done).length,pct=l.length?Math.round(dn/l.length*100):0;
- const wd=WD[new Date(YEAR,11,d).getDay()];
+ const wd=wdName(d);
  const dues=[];(state.lists||[]).forEach(L=>L.items.forEach(x=>{if(x.due===d)dues.push([L,x])}));
  const cls=['day',d===todayNum?'today':'',d<todayNum?'past':'',full(d)?'done':''].join(' ');
- const items=l.length?l.map(x=>`<li class="${x.done?'on':''}" data-id="${x.id}"><input type="checkbox" class="ck" aria-label="Done: ${esc(x.t)}" ${x.done?'checked':''}><span class="tx">${esc(x.t)}</span><button class="del" type="button" aria-label="Delete ${esc(x.t)}">×</button></li>`).join(''):`<li class="empty">${d<todayNum?'nothing planned':'a blank page, rien encore'}</li>`;
+ const items=l.length?l.map(x=>`<li class="${x.done?'on':''}" data-id="${x.id}"><input type="checkbox" class="ck" aria-label="Done: ${esc(x.t)}" ${x.done?'checked':''}><span class="tx">${esc(x.t)}</span><button class="del" type="button" aria-label="Delete ${esc(x.t)}">×</button></li>`).join(''):`<li class="empty">${d<todayNum?tr({en:'nothing planned',fr:'rien de prévu'}):tr({en:'a blank page, nothing yet',fr:'une page blanche, rien encore',mix:'a blank page, rien encore'})}</li>`;
  return `<article class="${cls}" id="d${d}" data-d="${d}">
- ${d===todayNum?'<span class="tag">aujourd’hui</span>':''}
- <div class="dh"><span class="num">${d}</span><span class="wd">${wd}<small class="dname" contenteditable="true" spellcheck="false" data-ph="name this day" role="textbox" aria-label="Name for December ${d}">${esc((state.names||{})[key(d)]||'')}</small></span>
+ ${d===todayNum?`<span class="tag">${tr({en:'today',fr:'aujourd’hui',mix:'aujourd’hui'})}</span>`:''}
+ <div class="dh"><span class="num">${d}</span><span class="wd">${wd}<small class="dname" contenteditable="true" spellcheck="false" data-ph="${tr({en:'name this day',fr:'nomme ce jour'})}" role="textbox" aria-label="Name for December ${d}">${esc((state.names||{})[key(d)]||'')}</small></span>
  <svg class="seal" viewBox="0 0 30 30" aria-label="${full(d)?'Day complete':'Day not complete'}"><path d="${sealPath}"/></svg></div>
  <div class="tline"><i style="width:${pct}%"></i></div>
- <div class="cnt">${l.length?`${dn} of ${l.length} done`:'no tasks yet'}${dues.length?` · ${dues.length} ${dues.length===1?'deadline':'deadlines'}`:''}</div>
+ <div class="cnt">${l.length?tr({en:`${dn} of ${l.length} done`,fr:`${dn} sur ${l.length} faites`}):tr({en:'no tasks yet',fr:'pas encore de tâches'})}${dues.length?` · ${dues.length} ${dues.length===1?tr({en:'deadline',fr:'échéance'}):tr({en:'deadlines',fr:'échéances'})}`:''}</div>
  <ul>${items}</ul>
- ${dues.length?`<div class="dues"><div class="dlab">Deadlines</div><ul>${dues.map(([L,x])=>`<li class="${x.done?'on':''}" data-l="${L.id}" data-id="${x.id}"><input type="checkbox" class="ck dck" aria-label="Done: ${esc(x.t)}" ${x.done?'checked':''}><span class="tx2">${esc(x.t)}</span><span class="from">${esc(L.name)}</span></li>`).join('')}</ul></div>`:''}
- <form><input id="in${d}" placeholder="Add a task" aria-label="New task for December ${d}" maxlength="140" autocomplete="off"><button type="submit" aria-label="Add task">+</button></form>
+ ${dues.length?`<div class="dues"><div class="dlab">${tr({en:'Deadlines',fr:'Échéances'})}</div><ul>${dues.map(([L,x])=>`<li class="${x.done?'on':''}" data-l="${L.id}" data-id="${x.id}"><input type="checkbox" class="ck dck" aria-label="Done: ${esc(x.t)}" ${x.done?'checked':''}><span class="tx2">${esc(x.t)}</span><span class="from">${esc(L.name)}</span></li>`).join('')}</ul></div>`:''}
+ <form><input id="in${d}" placeholder="${tr({en:'Add a task',fr:'Ajoute une tâche'})}" aria-label="New task for December ${d}" maxlength="140" autocomplete="off"><button type="submit" aria-label="Add task">+</button></form>
 </article>`;
 }
 
@@ -503,7 +531,7 @@ function stats(){
  $('sLeft').textContent=left;$('sDone').textContent=dn;$('sStreak').textContent=streak();
  $('sPct').textContent=pct+'%';$('mPct').style.width=pct+'%';
  const t=state.days[key(todayNum)]||[],td=t.filter(x=>x.done).length;
- $('cheer').innerHTML=!t.length?'Yallah, <i>what’s on today?</i>':td===t.length?'Today is done. <i>Tbarkallah.</i>':`${t.length-td} left today, <i>tu peux le faire</i>`;
+ $('cheer').innerHTML=!t.length?tr({en:'Come on, <i>what’s on today?</i>',fr:'Allez, <i>on fait quoi aujourd’hui ?</i>',mix:'Yallah, <i>what’s on today?</i>'}):td===t.length?tr({en:'Today is done. <i>Well done.</i>',fr:'Journée terminée. <i>Bravo.</i>',mix:'Today is done. <i>Tbarkallah.</i>'}):tr({en:`${t.length-td} left today, <i>you can do it</i>`,fr:`Encore ${t.length-td} aujourd’hui, <i>tu peux le faire</i>`,mix:`${t.length-td} left today, <i>tu peux le faire</i>`});
  chart();
 }
 
@@ -513,18 +541,18 @@ function chart(){
  $('bars').innerHTML=days.map(d=>{
   const l=state.days[key(d)]||[],dn=l.filter(x=>x.done).length,p=l.length?Math.round(dn/l.length*100):0;
   if(dn>best){best=dn;bestD=d}if(full(d))doneDays++;
-  return `<a class="b ${d===todayNum?'today':''} ${full(d)?'full':''}" href="#d${d}" title="December ${d}: ${dn} of ${l.length} done">${l.length?`<em>${p}%</em>`:''}<div class="tot" style="height:${l.length/max*84}%"><div class="dn" style="height:${l.length?dn/l.length*100:0}%"></div></div></a>`;
+  return `<a class="b ${d===todayNum?'today':''} ${full(d)?'full':''}" href="#d${d}" title="${tr({en:`December ${d}: ${dn} of ${l.length} done`,fr:`${d} décembre : ${dn} sur ${l.length} faites`})}">${l.length?`<em>${p}%</em>`:''}<div class="tot" style="height:${l.length/max*84}%"><div class="dn" style="height:${l.length?dn/l.length*100:0}%"></div></div></a>`;
  }).join('');
  $('dlabels').innerHTML=days.map(d=>`<span class="${d===todayNum?'t':''}">${d}</span>`).join('');
  const sfx=n=>n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th';
- $('chartTitle').innerHTML=best?`${doneDays} full ${doneDays===1?'day':'days'} so far, <i>best was the ${bestD}${sfx(bestD)}</i>`:'Your December, <i>day by day</i>';
+ $('chartTitle').innerHTML=best?tr({en:`${doneDays} full ${doneDays===1?'day':'days'} so far, <i>best was the ${bestD}${sfx(bestD)}</i>`,fr:`${doneDays} ${doneDays===1?'journée complète':'journées complètes'} pour l’instant, <i>ton record : le ${bestD}</i>`}):tr({en:'Your December, <i>day by day</i>',fr:'Ton décembre, <i>jour après jour</i>'});
 }
 
 function render(){
  const show=days.filter(d=>!(state.hidePast&&d<todayNum));
  $('grid').innerHTML=show.map(card).join('');
  $('hidePast').setAttribute('aria-pressed',!!state.hidePast);
- $('hidePast').textContent=state.hidePast?'Show past days':'Hide past days';
+ $('hidePast').textContent=state.hidePast?tr({en:'Show past days',fr:'Afficher les jours passés'}):tr({en:'Hide past days',fr:'Masquer les jours passés'});
  stats();
 }
 function rerenderDay(d){const el=$('d'+d);if(el)el.outerHTML=card(d);stats()}
@@ -534,8 +562,8 @@ $('pcat').innerHTML=$('moonCat').innerHTML.replace(/<defs>[\s\S]*?<\/defs>/,'');
 
 function celebrate(d){
  const p=$('party');
- $('pTitle').textContent=CHEERS[Math.floor(Math.random()*CHEERS.length)];
- $('pMsg').textContent=`December ${d}. `+MSGS[Math.floor(Math.random()*MSGS.length)];
+ $('pTitle').textContent=pickL(CHEERS);
+ $('pMsg').textContent=tr({en:`December ${d}. `,fr:`${d} décembre. `})+pickL(MSGS);
  p.classList.add('show');
  celebrate.cat&&celebrate.cat();
  queueLook();
@@ -578,7 +606,7 @@ grid.addEventListener('change',e=>{
 grid.addEventListener('click',e=>{
  const b=e.target.closest('.del');if(!b)return;
  const d=+b.closest('.day').dataset.d,id=+b.closest('li').dataset.id,l=list(d),i=l.findIndex(x=>x.id===id);
- undoBuf={d,i,item:l[i]};l.splice(i,1);save();rerenderDay(d);toast('Task deleted');
+ undoBuf={d,i,item:l[i]};l.splice(i,1);save();rerenderDay(d);toast(tr({en:'Task deleted',fr:'Tâche supprimée'}));
 });
 grid.addEventListener('dblclick',e=>{
  const t=e.target.closest('.tx');if(!t)return;
@@ -633,8 +661,8 @@ addEventListener('scroll',queueLook,{passive:true});
 // ---- the little pet cat ----
 const pet=$('pet'),bub=$('bub');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LINES=['miaou','drink some water, habibti','prrrr…','take a little stretch break','I believe in you'];
-const PURR=['prrrrrr…','prrr, encore','mmm, happy','prrrr… zwin','la vie est belle'];
+const LINES={en:['meow','drink some water, sweetie','prrrr…','take a little stretch break','I believe in you'],fr:['miaou','bois un peu d’eau, ma belle','prrrr…','fais une petite pause étirements','je crois en toi'],mix:['miaou','drink some water, habibti','prrrr…','take a little stretch break','I believe in you']};
+const PURR={en:['prrrrrr…','prrr, more','mmm, happy','prrrr… lovely','life is good'],fr:['prrrrrr…','prrr, encore','mmm, que du bonheur','prrrr… trop bien','la vie est belle'],mix:['prrrrrr…','prrr, encore','mmm, happy','prrrr… zwin','la vie est belle']};
 const cat={x:Math.min(120,innerWidth-100),dir:1,mode:'sit',until:0,target:0,pets:0,last:0,off:!!state.catOff};
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const maxX=()=>Math.max(8,innerWidth-128);
@@ -660,13 +688,13 @@ function petIt(){
  heart();
  if(cat.mode!=='sit')mode('sit',5000);else cat.until=Math.max(cat.until,t+3500);
  pet.classList.add('happy','purring');clearTimeout(petIt.h);petIt.h=setTimeout(()=>pet.classList.remove('happy','purring'),1500);
- if(t-(petIt.snd||0)>2600){petIt.snd=t;purrSound();say(PURR[Math.floor(Math.random()*PURR.length)])}
+ if(t-(petIt.snd||0)>2600){petIt.snd=t;purrSound();say(pickL(PURR))}
 }
 pet.addEventListener('click',petIt);
 pet.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')petIt()});
 function chatter(){
  if(!cat.off&&cat.mode!=='sleep'&&!document.hidden){
-  say(Math.random()<.75?coach():LINES[Math.floor(Math.random()*LINES.length)],4200);
+  say(Math.random()<.75?coach():pickL(LINES),4200);
  }
  setTimeout(chatter,rnd(22000,40000));
 }
@@ -679,7 +707,7 @@ function step(t){
    if((cat.dir>0&&cat.x>=cat.target)||(cat.dir<0&&cat.x<=cat.target)){cat.x=cat.target;mode('sit',rnd(4000,9000))}
    queueLook();
   }else if(t>cat.until){
-   if(cat.mode==='sleep'){mode('sit',3000);say('*stretch*')}
+   if(cat.mode==='sleep'){mode('sit',3000);say(tr({en:'*stretch*',fr:'*s’étire*'}))}
    else if(still||Math.random()<.15)mode('sleep',rnd(8000,15000));
    else{cat.target=rnd(8,maxX());cat.dir=cat.target>cat.x?1:-1;pet.classList.toggle('left',cat.dir<0);mode('walk',0)}
   }
@@ -691,12 +719,12 @@ function step(t){
 }
 function showCat(){
  pet.style.display=cat.off?'none':'';if(cat.off)bub.classList.remove('show');
- $('catToggle').setAttribute('aria-pressed',!cat.off);$('catToggle').textContent=cat.off?'Call the kitty':'Send kitty to nap';
+ $('catToggle').setAttribute('aria-pressed',!cat.off);$('catToggle').textContent=cat.off?tr({en:'Call the kitty',fr:'Appeler le chaton'}):tr({en:'Send kitty to nap',fr:'Chaton, à la sieste'});
 }
-$('catToggle').addEventListener('click',()=>{cat.off=!cat.off;state.catOff=cat.off;save();showCat();if(!cat.off)say('coucou, I missed you')});
-celebrate.cat=()=>{if(cat.off)return;pet.classList.remove('hop');void pet.offsetWidth;pet.classList.add('hop');setTimeout(()=>say('Mabrouk! tbarkallah'),300)};
+$('catToggle').addEventListener('click',()=>{cat.off=!cat.off;state.catOff=cat.off;save();showCat();if(!cat.off)say(tr({en:'hi, I missed you',fr:'coucou, tu m’as manqué',mix:'coucou, I missed you'}))});
+celebrate.cat=()=>{if(cat.off)return;pet.classList.remove('hop');void pet.offsetWidth;pet.classList.add('hop');setTimeout(()=>say(tr({en:'Congrats! So proud of you',fr:'Bravo ! Quelle réussite',mix:'Mabrouk! tbarkallah'})),300)};
 showCat();mode('sit',2500);requestAnimationFrame(step);
-setTimeout(()=>say(new Date().getHours()<18?'salam! pet me?':'msa lkhir! pet me?'),9000);
+setTimeout(()=>say(new Date().getHours()<18?tr({en:'hello! pet me?',fr:'coucou ! tu me caresses ?',mix:'salam! pet me?'}):tr({en:'good evening! pet me?',fr:'bonsoir ! tu me caresses ?',mix:'msa lkhir! pet me?'})),9000);
 setTimeout(chatter,rnd(18000,26000));
 
 // ---- walking cat legs: two segments each, diagonal pairs p1 (near-front + far-back) and p2 ----
@@ -708,17 +736,17 @@ $('nearLegs').innerHTML=leg(45,'p2',0)+leg(78,'p1',0);
 
 // ---- encouragement based on how today (and yesterday) is going ----
 function coach(){
- const pick=a=>a[Math.floor(Math.random()*a.length)];
- if(todayNum<FIRST||todayNum>LAST)return pick(['I’m here whenever you need a list.','Little steps still count.']);
+ const pick=o=>{const a=Array.isArray(o)?o:tr(o);return a[Math.floor(Math.random()*a.length)]};
+ if(todayNum<FIRST||todayNum>LAST)return pick({en:['I’m here whenever you need a list.','Little steps still count.'],fr:['Je suis là quand tu as besoin d’une liste.','Les petits pas comptent aussi.']});
  const t=state.days[key(todayNum)]||[],n=t.length,dn=t.filter(x=>x.done).length,p=n?dn/n:0;
  const y=state.days[key(todayNum-1)]||[],yp=y.length?y.filter(x=>x.done).length/y.length:null;
  const s=streak(),late=new Date().getHours()>=22;
- if(!n)return pick(['Today’s page is empty. Add one small thing, you can do this.','Yallah, write down one task and we start together.','A plan makes the day lighter. What’s first?']);
- if(dn===n)return pick([`All ${n} done. Your work is impressive.`,'You finished everything. Bravo 3lik, I’m proud of you.',s>1?`${s} perfect days in a row. Don’t stop now.`:'A perfect day. Rest, you earned it.']);
- if(late)return pick([`It’s late. One more, or move the last ${n-dn} to tomorrow.`,'You did good today. Sleep counts as productivity too.']);
- if(!dn)return pick(['Start with the easiest one. Just one.','Don’t give up before you start. You can do this.',yp!==null&&yp<1?'Yesterday was hard. Today is a new page.':'One task, then a little break. Deal?']);
- if(p<.5)return pick([`${dn} down, ${n-dn} to go. Keep going.`,'Good start. Don’t stop now, tu peux le faire.',yp!==null&&p>yp?'You’re already ahead of yesterday.':'Slow is still moving. Keep at it.']);
- return pick([`More than halfway. Only ${n-dn} left.`,'You’re doing so well today. Finish strong.',yp!==null&&p>yp?'Better than yesterday. Impressive.':'Almost there. Yallah!']);
+ if(!n)return pick({en:['Today’s page is empty. Add one small thing, you can do this.','Come on, write down one task and we start together.','A plan makes the day lighter. What’s first?'],fr:['La page du jour est vide. Ajoute une petite chose, tu peux le faire.','Allez, écris une tâche et on commence ensemble.','Un plan rend la journée plus légère. On commence par quoi ?'],mix:['Today’s page is empty. Add one small thing, you can do this.','Yallah, write down one task and we start together.','A plan makes the day lighter. What’s first?']});
+ if(dn===n)return pick({en:[`All ${n} done. Your work is impressive.`,'You finished everything. Well done, I’m proud of you.',s>1?`${s} perfect days in a row. Don’t stop now.`:'A perfect day. Rest, you earned it.'],fr:[`Les ${n} sont faites. Ton travail est impressionnant.`,'Tu as tout fini. Bravo, je suis fier de toi.',s>1?`${s} jours parfaits d’affilée. Ne t’arrête pas.`:'Une journée parfaite. Repose-toi, tu l’as mérité.'],mix:[`All ${n} done. Your work is impressive.`,'You finished everything. Bravo 3lik, I’m proud of you.',s>1?`${s} perfect days in a row. Don’t stop now.`:'A perfect day. Rest, you earned it.']});
+ if(late)return pick({en:[`It’s late. One more, or move the last ${n-dn} to tomorrow.`,'You did good today. Sleep counts as productivity too.'],fr:[`Il est tard. Encore une, ou garde les ${n-dn} dernières pour demain.`,'Tu as bien travaillé. Dormir, c’est productif aussi.']});
+ if(!dn)return pick({en:['Start with the easiest one. Just one.','Don’t give up before you start. You can do this.',yp!==null&&yp<1?'Yesterday was hard. Today is a new page.':'One task, then a little break. Deal?'],fr:['Commence par la plus facile. Juste une.','N’abandonne pas avant de commencer. Tu peux le faire.',yp!==null&&yp<1?'Hier était difficile. Aujourd’hui est une nouvelle page.':'Une tâche, puis une petite pause. Ça marche ?']});
+ if(p<.5)return pick({en:[`${dn} down, ${n-dn} to go. Keep going.`,'Good start. Don’t stop now, you can do it.',yp!==null&&p>yp?'You’re already ahead of yesterday.':'Slow is still moving. Keep at it.'],fr:[`${dn} de faites, encore ${n-dn}. Continue.`,'Beau début. Ne t’arrête pas, tu peux le faire.',yp!==null&&p>yp?'Tu fais déjà mieux qu’hier.':'Doucement, c’est quand même avancer. Continue.'],mix:[`${dn} down, ${n-dn} to go. Keep going.`,'Good start. Don’t stop now, tu peux le faire.',yp!==null&&p>yp?'You’re already ahead of yesterday.':'Slow is still moving. Keep at it.']});
+ return pick({en:[`More than halfway. Only ${n-dn} left.`,'You’re doing so well today. Finish strong.',yp!==null&&p>yp?'Better than yesterday. Impressive.':'Almost there. Come on!'],fr:[`Plus de la moitié. Plus que ${n-dn}.`,'Tu assures aujourd’hui. Finis en beauté.',yp!==null&&p>yp?'Mieux qu’hier. Impressionnant.':'Presque fini. Allez !'],mix:[`More than halfway. Only ${n-dn} left.`,'You’re doing so well today. Finish strong.',yp!==null&&p>yp?'Better than yesterday. Impressive.':'Almost there. Yallah!']});
 }
 
 // ---- the moon cat: aware, blinks, twitches its ears, purrs ----
@@ -754,14 +782,14 @@ moonBox.addEventListener('click',petMoon);
  if(state.theme)root.dataset.theme=state.theme;
  sync();mq.addEventListener('change',sync);
  const themeWatch=new MutationObserver(sync);themeWatch.observe(root,{attributes:true,attributeFilter:['data-theme']});
- btn.addEventListener('click',()=>{const d=!isDark();root.dataset.theme=d?'dark':'light';state.theme=root.dataset.theme;save();sync();sayMoon(d?'Bonne nuit… the stars are out.':'Sbah lkhir! Good morning, sunshine.',3500)});
+ btn.addEventListener('click',()=>{const d=!isDark();root.dataset.theme=d?'dark':'light';state.theme=root.dataset.theme;save();sync();sayMoon(d?tr({en:'Good night… the stars are out.',fr:'Bonne nuit… les étoiles sont là.',mix:'Bonne nuit… the stars are out.'}):tr({en:'Good morning, sunshine!',fr:'Bonjour, rayon de soleil !',mix:'Sbah lkhir! Good morning, sunshine.'}),3500)});
 }
 {
  const nm=$('catName');
  const apply=()=>{const n=state.catName||'';nm.textContent=n;moonBox.setAttribute('aria-label',n?`Pet ${n}`:'Pet the cat');pet.setAttribute('aria-label',n?`Pet little ${n}`:'Pet the cat')};
  apply();
  nm.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();nm.blur()}});
- nm.addEventListener('blur',()=>{const v=nm.textContent.trim().slice(0,24),was=state.catName||'';if(v)state.catName=v;else delete state.catName;save();apply();if(v&&v!==was)sayMoon(`${v}? I love it. Merci!`,4500)});
+ nm.addEventListener('blur',()=>{const v=nm.textContent.trim().slice(0,24),was=state.catName||'';if(v)state.catName=v;else delete state.catName;save();apply();if(v&&v!==was)sayMoon(tr({en:`${v}? I love it. Thank you!`,fr:`${v} ? J’adore. Merci !`,mix:`${v}? I love it. Merci!`}),4500)});
 }
 {
  const head=moon.querySelector('.headg');let cur={x:0,y:0,r:0},lastMove=0,hx=innerWidth/2,hy=innerHeight/2;
@@ -851,12 +879,13 @@ moonBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preven
 }
 
 // footer message that changes with the date
-{const d=Math.min(Math.max(todayNum,1),32);
- $('footMsg').textContent=d<=13?'Almost there. Only a few days of the year left, so make them count.'
-  :d<=16?'You are already halfway through December. Keep going.'
-  :d<=30?'Happy New Year is coming. Be happy, you made it this far.'
-  :d===31?'Happy New Year! Be proud and be happy, you made it through 2026.'
-  :'Happy New Year! Be happy.';}
+function footMsg(){const d=Math.min(Math.max(todayNum,1),32);
+ $('footMsg').textContent=d<=13?tr({en:'Almost there. Only a few days of the year left, so make them count.',fr:'Presque fini. Il reste quelques jours dans l’année, fais-les compter.'})
+  :d<=16?tr({en:'You are already halfway through December. Keep going.',fr:'Tu es déjà à la moitié de décembre. Continue.'})
+  :d<=30?tr({en:'Happy New Year is coming. Be happy, you made it this far.',fr:'La nouvelle année arrive. Sois heureuse, tu es arrivée jusqu’ici.'})
+  :d===31?tr({en:'Happy New Year! Be proud and be happy, you made it through 2026.',fr:'Bonne année ! Sois fière et heureuse, tu as traversé 2026.'})
+  :tr({en:'Happy New Year! Be happy.',fr:'Bonne année ! Sois heureuse.'});}
+footMsg();
 // ---- my own named lists ----
 {
  const lg=$('listGrid');state.lists=state.lists||[];
@@ -864,27 +893,27 @@ moonBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preven
  const findL=el=>state.lists.find(l=>l.id===+el.closest('.lcard').dataset.l);
  function lcard(l){
   const dn=l.items.filter(x=>x.done).length,pct=l.items.length?Math.round(dn/l.items.length*100):0;
-  const items=l.items.length?l.items.map(x=>`<li class="${x.done?'on':''}" data-id="${x.id}"><input type="checkbox" class="ck" aria-label="Done: ${esc(x.t)}" ${x.done?'checked':''}><span class="tx">${esc(x.t)}</span><select class="duesel ${x.due?'set':''} ${x.due&&x.due<todayNum&&!x.done?'late':''}" aria-label="Deadline for ${esc(x.t)}"><option value="">+ deadline</option>${dueOpts(x.due)}</select><button class="del" type="button" aria-label="Delete ${esc(x.t)}">×</button></li>`).join(''):'<li class="empty">empty for now</li>';
+  const items=l.items.length?l.items.map(x=>`<li class="${x.done?'on':''}" data-id="${x.id}"><input type="checkbox" class="ck" aria-label="Done: ${esc(x.t)}" ${x.done?'checked':''}><span class="tx">${esc(x.t)}</span><select class="duesel ${x.due?'set':''} ${x.due&&x.due<todayNum&&!x.done?'late':''}" aria-label="Deadline for ${esc(x.t)}"><option value="">${tr({en:'+ deadline',fr:'+ échéance'})}</option>${dueOpts(x.due)}</select><button class="del" type="button" aria-label="Delete ${esc(x.t)}">×</button></li>`).join(''):`<li class="empty">${tr({en:'empty for now',fr:'vide pour l’instant'})}</li>`;
   return `<article class="day lcard ${l.items.length&&dn===l.items.length?'done':''}" data-l="${l.id}">
-  <div class="lhead"><h3 class="lname" contenteditable="true" spellcheck="false" role="textbox" aria-label="List name" data-ph="name this list">${esc(l.name)}</h3><button class="ldel" type="button">Delete list</button></div>
+  <div class="lhead"><h3 class="lname" contenteditable="true" spellcheck="false" role="textbox" aria-label="List name" data-ph="${tr({en:'name this list',fr:'nomme cette liste'})}">${esc(l.name)}</h3><button class="ldel" type="button">${tr({en:'Delete list',fr:'Supprimer la liste'})}</button></div>
   <div class="tline"><i style="width:${pct}%"></i></div>
-  <div class="cnt">${l.items.length?`${dn} of ${l.items.length} done`:'no items yet'}</div>
+  <div class="cnt">${l.items.length?tr({en:`${dn} of ${l.items.length} done`,fr:`${dn} sur ${l.items.length} faits`}):tr({en:'no items yet',fr:'pas encore d’éléments'})}</div>
   <ul>${items}</ul>
-  <form><input id="li${l.id}" placeholder="Add an item" aria-label="New item for ${esc(l.name)}" maxlength="140" autocomplete="off"><select class="duesel" aria-label="Deadline for the new item"><option value="">+ deadline</option>${dueOpts(0)}</select><button type="submit" aria-label="Add item">+</button></form>
+  <form><input id="li${l.id}" placeholder="${tr({en:'Add an item',fr:'Ajoute un élément'})}" aria-label="New item for ${esc(l.name)}" maxlength="140" autocomplete="off"><select class="duesel" aria-label="Deadline for the new item"><option value="">${tr({en:'+ deadline',fr:'+ échéance'})}</option>${dueOpts(0)}</select><button type="submit" aria-label="Add item">+</button></form>
  </article>`;
  }
- function renderLists(){lg.innerHTML=state.lists.length?state.lists.map(lcard).join(''):'<p class="lempty">No lists yet. Name one above, like groceries, gifts or books to read.</p>'}
+ function renderLists(){lg.innerHTML=state.lists.length?state.lists.map(lcard).join(''):`<p class="lempty">${tr({en:'No lists yet. Name one above, like groceries, gifts or books to read.',fr:'Pas encore de listes. Nommes-en une au-dessus, comme courses, cadeaux ou livres à lire.'})}</p>`}
  function rerenderL(l){const el=lg.querySelector(`[data-l="${l.id}"]`);if(el)el.outerHTML=lcard(l)}
  $('newList').addEventListener('submit',e=>{e.preventDefault();const i=$('newListName'),v=i.value.trim();if(!v)return;const l={id:nextId++,name:v.slice(0,40),items:[]};state.lists.push(l);sv();renderLists();i.value='';const ni=$('li'+l.id);ni&&ni.focus()});
  lg.addEventListener('submit',e=>{e.preventDefault();const l=findL(e.target),inp=e.target.querySelector('input'),sel=e.target.querySelector('select'),v=inp.value.trim();if(!v)return;const it={id:nextId++,t:v,done:false};if(+sel.value)it.due=+sel.value;l.items.push(it);sv();rerenderL(l);const ni=$('li'+l.id);ni&&ni.focus()});
- lg.addEventListener('change',e=>{if(!e.target.classList.contains('duesel')||e.target.closest('form'))return;const l=findL(e.target),it=l.items.find(x=>x.id===+e.target.closest('li').dataset.id);if(+e.target.value)it.due=+e.target.value;else delete it.due;sv();rerenderL(l);if(it.due)sayMoon(`Noted! “${it.t}” is due December ${it.due}.`,4000)});
+ lg.addEventListener('change',e=>{if(!e.target.classList.contains('duesel')||e.target.closest('form'))return;const l=findL(e.target),it=l.items.find(x=>x.id===+e.target.closest('li').dataset.id);if(+e.target.value)it.due=+e.target.value;else delete it.due;sv();rerenderL(l);if(it.due)sayMoon(tr({en:`Noted! “${it.t}” is due December ${it.due}.`,fr:`C’est noté ! « ${it.t} » est pour le ${it.due} décembre.`}),4000)});
  lg.addEventListener('change',e=>{if(!e.target.classList.contains('ck'))return;const l=findL(e.target),id=+e.target.closest('li').dataset.id,it=l.items.find(x=>x.id===id),was=l.items.every(x=>x.done);it.done=e.target.checked;sv();rerenderL(l);
-  if(e.target.checked){pulse('wink',900);if(!was&&l.items.every(x=>x.done))sayMoon(`“${l.name}” is all done. Bravo 3lik!`,4500)}});
+  if(e.target.checked){pulse('wink',900);if(!was&&l.items.every(x=>x.done))sayMoon(tr({en:`“${l.name}” is all done. Well done!`,fr:`« ${l.name} » est terminée. Bravo !`,mix:`“${l.name}” is all done. Bravo 3lik!`}),4500)}});
  lg.addEventListener('click',e=>{
   const b=e.target.closest('.del');
-  if(b){const l=findL(b),id=+b.closest('li').dataset.id,i=l.items.findIndex(x=>x.id===id),item=l.items[i];l.items.splice(i,1);sv();rerenderL(l);undoBuf={restore:()=>{l.items.splice(i,0,item);sv();rerenderL(l)}};toast('Item deleted');return}
+  if(b){const l=findL(b),id=+b.closest('li').dataset.id,i=l.items.findIndex(x=>x.id===id),item=l.items[i];l.items.splice(i,1);sv();rerenderL(l);undoBuf={restore:()=>{l.items.splice(i,0,item);sv();rerenderL(l)}};toast(tr({en:'Item deleted',fr:'Élément supprimé'}));return}
   const ld=e.target.closest('.ldel');
-  if(ld){const l=findL(ld),i=state.lists.indexOf(l);state.lists.splice(i,1);sv();renderLists();undoBuf={restore:()=>{state.lists.splice(i,0,l);sv();renderLists()}};toast(`List “${l.name}” deleted`)}
+  if(ld){const l=findL(ld),i=state.lists.indexOf(l);state.lists.splice(i,1);sv();renderLists();undoBuf={restore:()=>{state.lists.splice(i,0,l);sv();renderLists()}};toast(tr({en:`List “${l.name}” deleted`,fr:`Liste « ${l.name} » supprimée`}))}
  });
  lg.addEventListener('dblclick',e=>{const t=e.target.closest('.tx');if(!t)return;t.contentEditable='true';t.focus();const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r)});
  lg.addEventListener('keydown',e=>{const t=e.target.closest('.tx[contenteditable=true],.lname');if(!t)return;if(e.key==='Enter'){e.preventDefault();t.blur()}if(e.key==='Escape'){t.dataset.cancel='1';t.blur()}});
@@ -898,6 +927,21 @@ moonBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preven
  renderLists();
 }
 
+// ---- language switcher ----
+function applyLang(){
+ document.documentElement.lang=LANG==='fr'?'fr':'en';
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=tr(STATIC[el.dataset.i18n])});
+ document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=tr(STATIC[el.dataset.i18nPh])});
+ $('catName').dataset.ph=tr(STATIC.catPh);
+ document.querySelectorAll('#langSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+}
+$('langSw').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.dataset.lang===LANG)return;
+ LANG=b.dataset.lang;state.lang=LANG;save();
+ applyLang();render();hooks.renderLists&&hooks.renderLists();showCat();footMsg();
+ sayMoon(tr({en:'English it is!',fr:'Va pour le français !',mix:'Un peu de tout, yallah!'}),3000);
+});
+applyLang();
 render();queueLook();
 setTimeout(()=>sayMoon(coach(),6500),1400);
 }
