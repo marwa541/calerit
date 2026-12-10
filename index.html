@@ -913,8 +913,9 @@ moonBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preven
   spr=cols.map(c=>sprite(c,hs*dpr));
   const old=P;P=[];
   for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
-   const inH=hdata[(y*W+x)*4+3]>120;
-   if(inH||data[(y*W+x)*4+3]>120){
+   const hf=Math.floor(step/2),hit=d=>{for(const[ox,oy]of[[0,0],[hf,0],[0,hf],[hf,hf]]){const xx=x+ox,yy=y+oy;if(xx<W&&yy<H&&d[(yy*W+xx)*4+3]>120)return true}return false};
+   const inH=hit(hdata);
+   if(inH||hit(data)){
     const r=Math.random(),c=inH?(r<.8?1:2):(r<.86?0:r<.95?1:2);
     const q=old[P.length];
     P.push({hx:x,hy:y,x:intro?Math.random()*W:q?q.x:x,y:intro?Math.random()*H:q?q.y:y,vx:0,vy:0,c});
