@@ -32,6 +32,8 @@
 :root[data-theme=dark]{color-scheme:dark}
 :root[data-mode=light]{color-scheme:light}
 :root[data-mode=dark]{color-scheme:dark}
+:root.islight{color-scheme:light;--bg:#fffdf7;--plate:#ffe773;--card:#ffffff;--ink:#2a1236;--soft:#6e5a78;--rule:#2a123633;--hair:#2a12361a;--rose:#d9467f;--rosepale:#fbe1ec;--violet:#6c3fd1;--gold:#f2c200}
+:root.isdark{color-scheme:dark;--bg:#170d1f;--plate:#241330;--card:#1f1229;--ink:#f7eefc;--soft:#c4b2cf;--rule:#f7eefc2e;--hair:#f7eefc1a;--rose:#ff7aae;--rosepale:#43203a;--violet:#b597ff;--gold:#ffd84d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -821,7 +823,7 @@ moonBox.addEventListener('click',petMoon);
 {
  const root=document.documentElement,btn=$('darkSw'),mq=matchMedia('(prefers-color-scheme: dark)');
  const isDark=()=>root.dataset.mode?root.dataset.mode==='dark':root.dataset.theme?root.dataset.theme==='dark':mq.matches;
- const sync=()=>{const d=isDark();root.classList.toggle('isdark',d);btn.setAttribute('aria-checked',d)};
+ const sync=()=>{const d=isDark();root.classList.toggle('isdark',d);root.classList.toggle('islight',!d);btn.setAttribute('aria-checked',d)};
  if(state.theme)root.dataset.mode=state.theme;
  sync();mq.addEventListener('change',sync);
  const themeWatch=new MutationObserver(sync);themeWatch.observe(root,{attributes:true,attributeFilter:['data-theme','data-mode']});
