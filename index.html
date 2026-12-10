@@ -908,7 +908,7 @@ moonBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preven
   const o2=document.createElement('canvas');o2.width=W;o2.height=H;const g2=o2.getContext('2d');
   g2.translate(hx-hz/2,hcy-hz/2);g2.scale(hz/20,hz/20);g2.fill(new Path2D('M10 18S1 12 1 6.5A4.5 4.5 0 0 1 10 4a4.5 4.5 0 0 1 9 2.5C19 12 10 18 10 18Z'));
   const hdata=g2.getImageData(0,0,W,H).data;
-  const step=Math.max(2,Math.round(fs/48));hs=step*1.3;
+  const step=Math.max(3,Math.round(fs/48));hs=step*1.35;
   const data=g.getImageData(0,0,W,H).data,cols=colours();
   spr=cols.map(c=>sprite(c,hs*dpr));
   const old=P;P=[];
