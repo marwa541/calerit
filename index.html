@@ -977,7 +977,19 @@ footMsg();
  function renderLists(){lg.innerHTML=state.lists.length?state.lists.map(lcard).join(''):`<p class="lempty">${tr({en:'No to-do lists yet. Name one above, like groceries, gifts or books to read.',fr:'Pas encore de to-do lists. Nommes-en une au-dessus, comme courses, cadeaux ou livres à lire.'})}</p>`}
  function rerenderL(l){const el=lg.querySelector(`[data-l="${l.id}"]`);if(el)el.outerHTML=lcard(l)}
  $('newList').addEventListener('submit',e=>{e.preventDefault();const i=$('newListName'),v=i.value.trim();if(!v)return;const l={id:nextId++,name:v.slice(0,40),items:[]};state.lists.push(l);sv();renderLists();i.value='';const ni=$('li'+l.id);ni&&ni.focus()});
- lg.addEventListener('submit',e=>{e.preventDefault();const l=findL(e.target),inp=e.target.querySelector('input'),sel=e.target.querySelector('select'),v=inp.value.trim();if(!v)return;const it={id:nextId++,t:v,done:false};if(+sel.value)it.due=+sel.value;l.items.push(it);sv();rerenderL(l);const ni=$('li'+l.id);ni&&ni.focus()});
+ function addItem(f,keepFocus){
+  clearTimeout(addItem.t);
+  const l=findL(f),inp=f.querySelector('input'),sel=f.querySelector('select'),v=inp.value.trim();if(!v)return;inp.value='';
+  const it={id:nextId++,t:v.slice(0,140),done:false};if(+sel.value)it.due=+sel.value;l.items.push(it);sv();rerenderL(l);
+  if(it.due)sayMoon(tr({en:`Noted! “${it.t}” is due December ${it.due}.`,fr:`C’est noté ! « ${it.t} » est pour le ${it.due} décembre.`}),4000);
+  if(keepFocus){const ni=$('li'+l.id);ni&&ni.focus()}
+ }
+ lg.addEventListener('submit',e=>{e.preventDefault();addItem(e.target,true)});
+ // a new item with a deadline goes on the calendar by itself: when the deadline is picked, when you stop typing, or when you leave the box
+ const ready=f=>f&&f.querySelector('input').value.trim()&&+f.querySelector('select').value;
+ lg.addEventListener('change',e=>{const f=e.target.closest('form');if(f&&e.target.classList.contains('duesel')&&ready(f))addItem(f,false)});
+ lg.addEventListener('input',e=>{const f=e.target.closest('form');if(!f||e.target.tagName!=='INPUT')return;clearTimeout(addItem.t);if(ready(f))addItem.t=setTimeout(()=>{if(document.body.contains(f)&&ready(f))addItem(f,document.activeElement===e.target)},1500)});
+ lg.addEventListener('focusout',e=>{const f=e.target.closest('form');if(f&&document.body.contains(f)&&e.target.tagName==='INPUT'&&ready(f)&&!f.contains(e.relatedTarget))addItem(f,false)});
  lg.addEventListener('change',e=>{if(!e.target.classList.contains('duesel')||e.target.closest('form'))return;const l=findL(e.target),it=l.items.find(x=>x.id===+e.target.closest('li').dataset.id);if(+e.target.value)it.due=+e.target.value;else delete it.due;sv();rerenderL(l);if(it.due)sayMoon(tr({en:`Noted! “${it.t}” is due December ${it.due}.`,fr:`C’est noté ! « ${it.t} » est pour le ${it.due} décembre.`}),4000)});
  lg.addEventListener('change',e=>{if(!e.target.classList.contains('ck'))return;const l=findL(e.target),id=+e.target.closest('li').dataset.id,it=l.items.find(x=>x.id===id),was=l.items.every(x=>x.done);it.done=e.target.checked;sv();rerenderL(l);
   if(e.target.checked){pulse('wink',900);if(!was&&l.items.every(x=>x.done))sayMoon(tr({en:`“${l.name}” is all done. Well done!`,fr:`« ${l.name} » est terminée. Bravo !`,mix:`“${l.name}” is all done. Bravo 3lik!`}),4500)}});
