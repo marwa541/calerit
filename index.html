@@ -30,6 +30,8 @@
 --night:#2a1236}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -818,12 +820,12 @@ function petMoon(){
 moonBox.addEventListener('click',petMoon);
 {
  const root=document.documentElement,btn=$('darkSw'),mq=matchMedia('(prefers-color-scheme: dark)');
- const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+ const isDark=()=>root.dataset.mode?root.dataset.mode==='dark':root.dataset.theme?root.dataset.theme==='dark':mq.matches;
  const sync=()=>{const d=isDark();root.classList.toggle('isdark',d);btn.setAttribute('aria-checked',d)};
- if(state.theme)root.dataset.theme=state.theme;
+ if(state.theme)root.dataset.mode=state.theme;
  sync();mq.addEventListener('change',sync);
- const themeWatch=new MutationObserver(sync);themeWatch.observe(root,{attributes:true,attributeFilter:['data-theme']});
- btn.addEventListener('click',()=>{const d=!isDark();root.dataset.theme=d?'dark':'light';state.theme=root.dataset.theme;save();sync();sayMoon(d?tr({en:'Good night… the stars are out.',fr:'Bonne nuit… les étoiles sont là.',mix:'Bonne nuit… the stars are out.'}):tr({en:'Good morning, sunshine!',fr:'Bonjour, rayon de soleil !',mix:'Sbah lkhir! Good morning, sunshine.'}),3500)});
+ const themeWatch=new MutationObserver(sync);themeWatch.observe(root,{attributes:true,attributeFilter:['data-theme','data-mode']});
+ btn.addEventListener('click',()=>{const d=!isDark();root.dataset.mode=d?'dark':'light';state.theme=root.dataset.mode;save();sync();sayMoon(d?tr({en:'Good night… the stars are out.',fr:'Bonne nuit… les étoiles sont là.',mix:'Bonne nuit… the stars are out.'}):tr({en:'Good morning, sunshine!',fr:'Bonjour, rayon de soleil !',mix:'Sbah lkhir! Good morning, sunshine.'}),3500)});
 }
 {
  const nm=$('catName');
