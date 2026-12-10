@@ -103,6 +103,18 @@ h1{margin:0}
 .smsg li span{flex:1}
 .smsg li button{border:0;background:none;color:var(--soft);font-size:18px;width:30px;height:30px;padding:0}
 .smsg li.none{color:var(--soft);border:0}
+.sets{max-height:calc(100vh - 90px);overflow:auto}
+.scur{padding:12px 0 4px;border-top:1px solid var(--hair);margin-top:12px}
+.scur>span{font-size:15px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.scur .prev{width:40px;height:40px;display:grid;place-items:center;border:1px dashed var(--rule);border-radius:50%}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+.crow>small{font-size:13px;color:var(--soft);flex:none}
+.opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.opts button{border:1px solid var(--rule);background:none;border-radius:99px;min-height:34px;min-width:34px;padding:0 10px;font-size:13px;color:var(--soft);display:grid;place-items:center}
+.opts button[aria-pressed=true]{border-color:var(--violet);box-shadow:0 0 0 2px var(--violet);color:var(--ink)}
+.opts .shp{padding:0;width:40px}
+.opts .sw8{padding:0;width:26px;min-width:26px;height:26px;min-height:26px;border-radius:50%}
+.opts.off{opacity:.35;pointer-events:none}
 .catcol{width:100%;max-width:270px;text-align:center}
 .catname{display:inline-block;margin:2px auto 0;min-width:8em;padding:4px 14px 5px;font:italic 500 22px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink);border-bottom:1px dashed var(--rule);outline:none;cursor:text;overflow-wrap:anywhere}
 .catname:empty::before{content:attr(data-ph);color:var(--soft);opacity:.75}
@@ -297,11 +309,8 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 .dl span:nth-child(even){visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* pink heart cursor; text fields keep the normal text cursor */
-html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 20 20'%3E%3Cpath d='M10 18S1 12 1 6.5A4.5 4.5 0 0 1 10 4a4.5 4.5 0 0 1 9 2.5C19 12 10 18 10 18Z' fill='%23ff8fb8' stroke='white' stroke-width='1.3'/%3E%3C/svg%3E") 14 12,auto}
-button,a,select,label,.ck,.duesel,.day[data-d],.moon,.pet,[role=button],[role=switch]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 20 20'%3E%3Cpath d='M10 18S1 12 1 6.5A4.5 4.5 0 0 1 10 4a4.5 4.5 0 0 1 9 2.5C19 12 10 18 10 18Z' fill='%23e0457f' stroke='white' stroke-width='1.3'/%3E%3C/svg%3E") 14 12,pointer!important}
-input:not([type=checkbox]),textarea,[contenteditable=true]{cursor:text!important}
 </style>
+<style id="curStyle"></style>
 </head>
 <body>
 <header class="band plate">
@@ -311,6 +320,12 @@ input:not([type=checkbox]),textarea,[contenteditable=true]{cursor:text!important
   <div class="srow"><span data-i18n="setNight">Night mode</span><button class="sw" id="darkSw" type="button" role="switch" aria-checked="false" aria-label="Night mode"></button></div>
   <div class="srow"><span data-i18n="setLang">Language</span><div class="langsw" id="langSw" role="group" aria-label="Language / Langue"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button><button type="button" data-lang="mix" aria-pressed="false">Mix</button></div></div>
   <div class="srow"><span data-i18n="setSound">Purr sound</span><button class="sw" id="soundSw" type="button" role="switch" aria-checked="true"></button></div>
+  <div class="scur"><span><b data-i18n="curT" style="font-weight:500">Cursor</b><i class="prev" id="curPrev"></i></span>
+   <div class="crow"><small data-i18n="curShape">Shape</small><div class="opts" id="curShape"></div></div>
+   <div class="crow"><small data-i18n="curFill">Colour</small><div class="opts" id="curFill"></div></div>
+   <div class="crow"><small data-i18n="curLine">Outline</small><div class="opts" id="curWidth"></div></div>
+   <div class="crow"><small data-i18n="curLineC">Outline colour</small><div class="opts" id="curStroke"></div></div>
+  </div>
   <div class="smsg"><span data-i18n="setMsgs">My messages for the cats</span><small data-i18n="setMsgsHint">Write what you want to hear. The cats will say it to you now and then.</small>
    <form id="msgForm"><input id="msgIn" maxlength="90" autocomplete="off" data-i18n-ph="msgPh" placeholder="e.g. You are stronger than you think" aria-label="New message for the cats"><button type="submit" aria-label="Add message">+</button></form>
    <ul id="msgList"></ul>
@@ -515,7 +530,8 @@ const STATIC={
  setSound:{en:'Purr sound',fr:'Son du ronron'},
  setMsgs:{en:'My messages for the cats',fr:'Mes messages pour les chats'},
  setMsgsHint:{en:'Write what you want to hear. The cats will say it to you now and then.',fr:'Écris ce que tu as envie d’entendre. Les chats te le diront de temps en temps.'},
- msgPh:{en:'e.g. You are stronger than you think',fr:'ex. Tu es plus forte que tu ne le crois'}
+ msgPh:{en:'e.g. You are stronger than you think',fr:'ex. Tu es plus forte que tu ne le crois'},
+ curT:{en:'Cursor',fr:'Curseur'},curShape:{en:'Shape',fr:'Forme'},curFill:{en:'Colour',fr:'Couleur'},curLine:{en:'Outline',fr:'Contour'},curLineC:{en:'Outline colour',fr:'Couleur du contour'}
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1000,6 +1016,35 @@ footMsg();
  ml.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.msgs.splice(+b.dataset.i,1);save();hooks.renderMsgs()});
  hooks.renderMsgs();
 }
+// ---- cursor: shape, colour, outline ----
+{
+ const SH={heart:'M10 18S1 12 1 6.5A4.5 4.5 0 0 1 10 4a4.5 4.5 0 0 1 9 2.5C19 12 10 18 10 18Z',
+  star:'M10 1.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L10 15.2l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z',
+  cloud:'M5.2 16.2a3.9 3.9 0 0 1-.4-7.8A5.4 5.4 0 0 1 15 7.6a4.3 4.3 0 0 1 .1 8.6Z'};
+ const SHN={heart:{en:'Heart',fr:'Cœur'},star:{en:'Star',fr:'Étoile'},cloud:{en:'Cloud',fr:'Nuage'}};
+ const FILLS=['#ff8fb8','#d9467f','#ffc6dc','#ffe773','#ffd84d','#b597ff','#6c3fd1','#2a1236','#ffffff'];
+ const LINES=['#ffffff','#2a1236','#d9467f','#6c3fd1','#ffd84d'];
+ const W=[[0,{en:'None',fr:'Aucun'}],[.8,{en:'Thin',fr:'Fin'}],[1.4,{en:'Medium',fr:'Moyen'}],[2.2,{en:'Thick',fr:'Épais'}]];
+ const C=()=>Object.assign({shape:'heart',fill:'#ff8fb8',stroke:'#ffffff',w:1.4},state.cursor||{});
+ const svg=(c,px)=>`<svg xmlns='http://www.w3.org/2000/svg' width='${px}' height='${px}' viewBox='-2 -2 24 24'><path d='${SH[c.shape]}' fill='${c.fill}'${c.w?` stroke='${c.stroke}' stroke-width='${c.w}' stroke-linejoin='round'`:''}/></svg>`;
+ const url=(c,px)=>`url("data:image/svg+xml,${encodeURIComponent(svg(c,px))}") ${px/2} ${px/2}`;
+ const pr=(on)=>`aria-pressed="${on}"`;
+ function apply(){
+  const c=C();
+  $('curStyle').textContent=`html,body{cursor:${url(c,28)},auto}button,a,select,label,.ck,.duesel,.day[data-d],.moon,.pet,[role=button],[role=switch]{cursor:${url(c,34)},pointer!important}input:not([type=checkbox]),textarea,[contenteditable=true]{cursor:text!important}`;
+  $('curPrev').innerHTML=svg(c,30);
+  $('curShape').innerHTML=Object.keys(SH).map(k=>`<button type="button" class="shp" data-k="shape" data-v="${k}" ${pr(c.shape===k)} aria-label="${tr(SHN[k])}" title="${tr(SHN[k])}">${svg({...c,shape:k},24)}</button>`).join('');
+  $('curFill').innerHTML=FILLS.map(f=>`<button type="button" class="sw8" data-k="fill" data-v="${f}" ${pr(c.fill===f)} style="background:${f}" aria-label="${f}"></button>`).join('');
+  $('curWidth').innerHTML=W.map(([w,n])=>`<button type="button" data-k="w" data-v="${w}" ${pr(c.w===w)}>${tr(n)}</button>`).join('');
+  $('curStroke').innerHTML=LINES.map(f=>`<button type="button" class="sw8" data-k="stroke" data-v="${f}" ${pr(c.stroke===f)} style="background:${f}" aria-label="${f}"></button>`).join('');
+  $('curStroke').classList.toggle('off',!c.w);
+ }
+ $('sets').addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');if(!b)return;
+  const c=C(),k=b.dataset.k;c[k]=k==='w'?+b.dataset.v:b.dataset.v;state.cursor=c;save();apply();
+ });
+ hooks.renderCur=apply;apply();
+}
 // ---- language switcher ----
 function applyLang(){
  document.documentElement.lang=LANG==='fr'?'fr':'en';
@@ -1012,7 +1057,7 @@ function applyLang(){
 $('langSw').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.dataset.lang===LANG)return;
  LANG=b.dataset.lang;state.lang=LANG;save();
- applyLang();render();hooks.renderLists&&hooks.renderLists();hooks.renderMsgs&&hooks.renderMsgs();showCat();footMsg();
+ applyLang();render();hooks.renderLists&&hooks.renderLists();hooks.renderMsgs&&hooks.renderMsgs();hooks.renderCur&&hooks.renderCur();showCat();footMsg();
  sayMoon(tr({en:'English it is!',fr:'Va pour le français !',mix:'Un peu de tout, yallah!'}),3000);
 });
 applyLang();
