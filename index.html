@@ -417,8 +417,8 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 
 <section class="band lists" id="lists">
  <div class="wrap">
-  <div class="bar"><h2 data-i18n="lists">My lists, <i>named by you</i></h2></div>
-  <form class="newlist" id="newList"><input id="newListName" placeholder="Name a new list" data-i18n-ph="newList" aria-label="Name of the new list" maxlength="40" autocomplete="off"><button type="submit" data-i18n="createList">Create list</button></form>
+  <div class="bar"><h2 data-i18n="lists">My to-do lists, <i>named by you</i></h2></div>
+  <form class="newlist" id="newList"><input id="newListName" placeholder="Name a new to-do list" data-i18n-ph="newList" aria-label="Name of the new list" maxlength="40" autocomplete="off"><button type="submit" data-i18n="createList">Create to-do list</button></form>
   <div class="grid" id="listGrid"></div>
  </div>
 </section>
@@ -496,9 +496,9 @@ const STATIC={
  sStreak:{en:'day streak',fr:'jours d’affilée'},
  sPct:{en:'of the month',fr:'du mois'},
  note1:{en:'Double-click a task to edit it. Your tasks are saved in this browser on this device.',fr:'Double-clique sur une tâche pour la modifier. Tes tâches sont enregistrées dans ce navigateur, sur cet appareil.'},
- lists:{en:'My lists, <i>named by you</i>',fr:'Mes listes, <i>nommées par toi</i>'},
- newList:{en:'Name a new list',fr:'Nomme une nouvelle liste'},
- createList:{en:'Create list',fr:'Créer la liste'},
+ lists:{en:'My to-do lists, <i>named by you</i>',fr:'Mes to-do lists, <i>nommées par toi</i>'},
+ newList:{en:'Name a new to-do list',fr:'Nomme une nouvelle to-do list'},
+ createList:{en:'Create to-do list',fr:'Créer la to-do list'},
  lgDone:{en:'Done',fr:'Fait'},lgFull:{en:'Whole day done',fr:'Journée complète'},lgPlan:{en:'Planned',fr:'Prévu'},
  note2:{en:'Each column is one day: its height is how many tasks you planned, the fill is how many you finished.',fr:'Chaque colonne est un jour : sa hauteur montre combien de tâches tu as prévues, le remplissage combien tu en as terminé.'},
  foot:{en:'Calerit, made for a sparkly end of 2026.',fr:'Calerit, fait pour une fin 2026 pleine d’étoiles.'},
@@ -940,14 +940,14 @@ footMsg();
   const dn=l.items.filter(x=>x.done).length,pct=l.items.length?Math.round(dn/l.items.length*100):0;
   const items=l.items.length?l.items.map(x=>`<li class="${x.done?'on':''}" data-id="${x.id}"><input type="checkbox" class="ck" aria-label="Done: ${esc(x.t)}" ${x.done?'checked':''}><span class="tx">${esc(x.t)}</span><select class="duesel ${x.due?'set':''} ${x.due&&x.due<todayNum&&!x.done?'late':''}" aria-label="Deadline for ${esc(x.t)}"><option value="">${tr({en:'+ deadline',fr:'+ échéance'})}</option>${dueOpts(x.due)}</select><button class="del" type="button" aria-label="Delete ${esc(x.t)}">×</button></li>`).join(''):`<li class="empty">${tr({en:'empty for now',fr:'vide pour l’instant'})}</li>`;
   return `<article class="day lcard ${l.items.length&&dn===l.items.length?'done':''}" data-l="${l.id}">
-  <div class="lhead"><h3 class="lname" contenteditable="true" spellcheck="false" role="textbox" aria-label="List name" data-ph="${tr({en:'name this list',fr:'nomme cette liste'})}">${esc(l.name)}</h3><button class="ldel" type="button">${tr({en:'Delete list',fr:'Supprimer la liste'})}</button></div>
+  <div class="lhead"><h3 class="lname" contenteditable="true" spellcheck="false" role="textbox" aria-label="List name" data-ph="${tr({en:'name this list',fr:'nomme cette liste'})}">${esc(l.name)}</h3><button class="ldel" type="button">${tr({en:'Delete to-do list',fr:'Supprimer la to-do list'})}</button></div>
   <div class="tline"><i style="width:${pct}%"></i></div>
   <div class="cnt">${l.items.length?tr({en:`${dn} of ${l.items.length} done`,fr:`${dn} sur ${l.items.length} faits`}):tr({en:'no items yet',fr:'pas encore d’éléments'})}</div>
   <ul>${items}</ul>
   <form><input id="li${l.id}" placeholder="${tr({en:'Add an item',fr:'Ajoute un élément'})}" aria-label="New item for ${esc(l.name)}" maxlength="140" autocomplete="off"><select class="duesel" aria-label="Deadline for the new item"><option value="">${tr({en:'+ deadline',fr:'+ échéance'})}</option>${dueOpts(0)}</select><button type="submit" aria-label="Add item">+</button></form>
  </article>`;
  }
- function renderLists(){lg.innerHTML=state.lists.length?state.lists.map(lcard).join(''):`<p class="lempty">${tr({en:'No lists yet. Name one above, like groceries, gifts or books to read.',fr:'Pas encore de listes. Nommes-en une au-dessus, comme courses, cadeaux ou livres à lire.'})}</p>`}
+ function renderLists(){lg.innerHTML=state.lists.length?state.lists.map(lcard).join(''):`<p class="lempty">${tr({en:'No to-do lists yet. Name one above, like groceries, gifts or books to read.',fr:'Pas encore de to-do lists. Nommes-en une au-dessus, comme courses, cadeaux ou livres à lire.'})}</p>`}
  function rerenderL(l){const el=lg.querySelector(`[data-l="${l.id}"]`);if(el)el.outerHTML=lcard(l)}
  $('newList').addEventListener('submit',e=>{e.preventDefault();const i=$('newListName'),v=i.value.trim();if(!v)return;const l={id:nextId++,name:v.slice(0,40),items:[]};state.lists.push(l);sv();renderLists();i.value='';const ni=$('li'+l.id);ni&&ni.focus()});
  lg.addEventListener('submit',e=>{e.preventDefault();const l=findL(e.target),inp=e.target.querySelector('input'),sel=e.target.querySelector('select'),v=inp.value.trim();if(!v)return;const it={id:nextId++,t:v,done:false};if(+sel.value)it.due=+sel.value;l.items.push(it);sv();rerenderL(l);const ni=$('li'+l.id);ni&&ni.focus()});
