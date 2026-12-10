@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Étoile</title>
+<meta name="claude:search" content="An animated preview of Mini Étoile, a tiny white line-art cat with pink cheeks, a star charm and optional fairy wings. She walks in side view, waves hello, sits as a cosy loaf and rolls over for belly rubs, each shown on its own little yellow stage.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a preview sheet: calm, the cat is the show
+   IDEA a sketchbook page of one character in four poses, like an animator's model sheet
+   PICTURE Mini Étoile waddling, waving, loafing and rolling over, live
+   COLOUR Calerit butter yellow stages, plum ink lines, rose and gold details, violet wings
+   TYPE Cormorant Garamond + Jost, as in Calerit
+   LAYOUT 4 stages in a row on laptop, 2x2 at 720px, 1 column on phone */
+:root{color-scheme:light;--ink:#2a1236;--soft:#6e5a78;--rose:#d9467f;--violet:#6c3fd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fffdf7;color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:600 clamp(34px,5vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.lead{margin:0;color:var(--soft);max-width:60ch}
+.tg{border:1px solid var(--ink);background:#fff;padding:10px 18px;min-height:44px;font:500 15px Jost,sans-serif;cursor:pointer}
+.tg[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border:1px solid #2a123633;background:#fff}
+.stage{position:relative;height:200px;background:#ffe773;overflow:hidden;border-bottom:1px solid #2a123633}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:24px;border-top:1px dashed #2a123640}
+.mover{position:absolute;left:50%;bottom:18px;width:120px;margin-left:-60px}
+.mover svg{display:block;width:120px;height:132px;overflow:visible}
+.info{padding:12px 16px 16px}
+.info h2{font:600 26px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.info p{margin:4px 0 0;color:#4b3a56;font-size:15px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* the cat */
+.rock{transform-origin:50px 98px}
+.headg{transform-origin:50px 60px}
+.face{transition:transform .3s}
+.tail{transform-origin:63px 86px;animation:ts 1.6s ease-in-out infinite}
+@keyframes ts{50%{transform:rotate(14deg)}}
+.wing{transform-origin:40px 70px;animation:wf .28s ease-in-out infinite alternate}
+.wing.r{transform-origin:60px 70px;animation-name:wfr}
+@keyframes wf{to{transform:rotate(-14deg)}}
+@keyframes wfr{to{transform:rotate(14deg)}}
+.nowings .wing{display:none}
+.ec,.armR,.roll{display:none}
+.happy .eo{display:none}.happy .ec{display:inline}
+.walk .rock{animation:rock .8s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.walk .bob{animation:bob .4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+.walk .headg{animation:hc .8s ease-in-out infinite}
+@keyframes hc{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+.walk .fL{animation:liftL .8s ease-in-out infinite}
+.walk .fR{animation:liftR .8s ease-in-out infinite}
+@keyframes liftL{0%,30%,70%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes liftR{0%,100%{transform:translateY(-5px)}20%,80%{transform:translateY(0)}}
+.wave .armR{display:inline;transform-origin:63px 72px;animation:wave .45s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(22deg)}}
+.wave .headg{animation:tilt 1.8s ease-in-out infinite}
+@keyframes tilt{50%{transform:rotate(-7deg)}}
+.sit .bodyg{transform-origin:50px 98px;animation:br 2.6s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.05,.95)}}
+.sit .headg{animation:sink 2.6s ease-in-out infinite}
+@keyframes sink{50%{transform:translateY(2.5px)}}
+.rolled .rock{display:none}.rolled .roll{display:inline}
+.pw{transform-box:fill-box;transform-origin:50% 100%;animation:pw .32s ease-in-out infinite alternate}
+.pw.b{animation-delay:-.16s}
+@keyframes pw{to{transform:rotate(14deg)}}
+.heart{position:absolute;width:16px;height:16px;animation:hf 1.4s ease-out forwards;pointer-events:none}
+@keyframes hf{to{transform:translate(var(--dx),-80px) scale(1.2);opacity:0}}
+/* side walk + belly */
+.walk2 svg,.rub svg{width:150px;height:105px}
+.walk2,.rub{width:150px;margin-left:-75px}
+.rub svg{height:120px}
+.walk2 .lg{animation:hip .72s linear infinite}
+.walk2 .sh{animation:knee .72s linear infinite}
+.walk2 .p2{animation-delay:-.36s}
+@keyframes hip{0%{transform:rotate(-22deg)}62%{transform:rotate(20deg)}100%{transform:rotate(-22deg)}}
+@keyframes knee{0%,62%{transform:rotate(0)}80%{transform:rotate(50deg)}100%{transform:rotate(0)}}
+.walk2 .bob{animation:bob .36s ease-in-out infinite}
+.walk2 .shead{animation:nod .36s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(.8px)}}
+.stail{transform-origin:30px 44px;animation:ts 1.8s ease-in-out infinite}
+.btail{transform-origin:88px 74px;animation:ts 1.4s ease-in-out infinite}
+.kick{transform-origin:84px 44px;animation:kick .5s ease-in-out infinite alternate}
+.kick.b{transform-origin:94px 56px;animation-delay:-.25s}
+@keyframes kick{to{transform:rotate(-12deg)}}
+.curl{transform-origin:56px 40px;animation:cu .7s ease-in-out infinite alternate}
+@keyframes cu{to{transform:rotate(-6deg) translateY(-1px)}}
+.breathe{transform-origin:62px 56px;animation:bre 1.6s ease-in-out infinite}
+@keyframes bre{50%{transform:scale(1.03)}}
+.lolhead{transform-origin:30px 52px;animation:lol 2.4s ease-in-out infinite}
+@keyframes lol{50%{transform:rotate(-6deg)}}
+.mover svg{transition:transform .2s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><main class="band">
+<div class="top">
+ <div><h1>Mini Étoile</h1>
+ <p class="lead">A tiny Étoile in a doodle style. She walks in side view like a real cat and lies on her back for belly rubs, like your references. Tap any stage to give her a pet.</p></div>
+ <button class="tg" id="wings" type="button" aria-pressed="true">Fairy wings on</button>
+</div>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+{
+const ink='#2a1236';
+const head=happy=>`<g class="headg"><g fill="#fff" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M22 44c-2-10 0-16 3-22l2-14q1-3 4-1l10 11c5-1 13-1 18 0l10-11q3-2 4 1l2 14c3 6 5 12 3 22-2 12-14 18-28 18s-26-6-28-18Z"/>
+ <path d="M29 10l1.5 10 7-5ZM71 10l-1.5 10-7-5Z" fill="#ffc6dc" stroke="none"/>
+ <g class="face">
+  <g class="eo" stroke="none"><circle cx="39" cy="40" r="3" fill="${ink}"/><circle cx="61" cy="40" r="3" fill="${ink}"/><circle cx="40.1" cy="38.9" r="1" fill="#fff"/><circle cx="62.1" cy="38.9" r="1" fill="#fff"/></g>
+  <path class="ec" d="M35 41q4-4.5 8 0M57 41q4-4.5 8 0" fill="none" stroke-width="2"/>
+  <path d="M48.6 44.6h2.8l-1.4 1.5Z" fill="#ff8fb8" stroke-width=".9"/>
+  <path d="M46 47q2 2.6 4 0q2 2.6 4 0" fill="none" stroke-width="1.6"/>
+  <ellipse cx="32" cy="47" rx="4.2" ry="2.2" fill="#ffb3d1" stroke="none"/><ellipse cx="68" cy="47" rx="4.2" ry="2.2" fill="#ffb3d1" stroke="none"/>
+ </g>
+ <path d="M22 42h-8M22 46l-7 2M78 42h8M78 46l7 2" fill="none" stroke-width="1.2"/>
+ <path d="M50 24.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="#ffd84d" stroke-width=".8"/>
+</g></g>`;
+const cat=()=>`<svg viewBox="0 0 100 110" aria-hidden="true">
+<g class="rock"><g class="bob">
+ <g class="wing" fill="#fff" fill-opacity=".9" stroke="#7b54d6" stroke-width="1.4"><path d="M40 70C26 52 6 56 8 70c2 10 20 10 32 4Z"/><path d="M20 66c2-5 9-5 9 0 0 3-5 3-5 1" fill="none" stroke-width=".9"/></g>
+ <g class="wing r" fill="#fff" fill-opacity=".9" stroke="#7b54d6" stroke-width="1.4"><path d="M60 70c14-18 34-14 32 0-2 10-20 10-32 4Z"/><path d="M80 66c-2-5-9-5-9 0 0 3 5 3 5 1" fill="none" stroke-width=".9"/></g>
+ <g class="tail"><path d="M63 86c12 2 20-6 18-16-1-6-8-6-7-1" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/></g>
+ <g class="bodyg" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M37 60c-6 12-7 26-4 35h34c3-9 2-23-4-35Z" fill="#fff" stroke="none"/>
+  <path d="M37 60c-6 12-7 26-4 35M63 60c6 12 7 26 4 35" fill="none"/>
+  <path d="M45 72c-1 10-1 18 0 23M55 72c1 10 1 18 0 23" fill="none" stroke-width="1.8"/>
+  <path d="M44 68l2.5 3 2.5-2.5 2 3 2.5-3" fill="none" stroke-width="1.1"/>
+  <g class="fL"><ellipse cx="40" cy="96" rx="6.5" ry="3.6" fill="#fff"/><path d="M38 94.5v2.2M41.5 94.5v2.2" stroke-width="1"/></g>
+  <g class="fR"><ellipse cx="60" cy="96" rx="6.5" ry="3.6" fill="#fff"/><path d="M58.5 94.5v2.2M62 94.5v2.2" stroke-width="1"/></g>
+ </g>
+ <g class="armR" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"><path d="M63 72c6-2 10-8 10-14" fill="none"/><ellipse cx="73" cy="56" rx="4" ry="4.6" fill="#fff"/><circle cx="73" cy="56.5" r="1.4" fill="#ff8fb8" stroke="none"/></g>
+ ${head(false)}
+ <path d="M38 60c7 4 17 4 24 0" fill="none" stroke="#e05a92" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M50 61l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4Z" fill="#ffd84d" stroke="${ink}" stroke-width=".7"/>
+</g></g>
+<g class="roll" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <g class="wing" fill="#fff" fill-opacity=".9" stroke="#7b54d6" stroke-width="1.4"><path d="M58 98c-10 6-12 14-4 14 6 0 10-6 10-12Z"/></g>
+ <path d="M86 90c10 2 14-8 8-12" fill="none"/>
+ <g class="pw"><path d="M48 82L44 68" stroke-width="8.4"/><path d="M48 82L44 68" stroke="#fff" stroke-width="4.2"/><circle cx="44" cy="67.5" r="1.5" fill="#ff8fb8" stroke="none"/></g>
+ <g class="pw b"><path d="M57 79L56 65" stroke-width="8.4"/><path d="M57 79L56 65" stroke="#fff" stroke-width="4.2"/><circle cx="56" cy="64.5" r="1.5" fill="#ff8fb8" stroke="none"/></g>
+ <g class="pw"><path d="M68 79L70 65" stroke-width="8.4"/><path d="M68 79L70 65" stroke="#fff" stroke-width="4.2"/><circle cx="70" cy="64.5" r="1.5" fill="#ff8fb8" stroke="none"/></g>
+ <g class="pw b"><path d="M78 83L82 70" stroke-width="8.4"/><path d="M78 83L82 70" stroke="#fff" stroke-width="4.2"/><circle cx="82" cy="69.5" r="1.5" fill="#ff8fb8" stroke="none"/></g>
+ <ellipse cx="63" cy="90" rx="25" ry="13" fill="#fff"/>
+ <ellipse cx="63" cy="86" rx="13" ry="6" fill="#ffd6e7" stroke="none"/>
+ <g transform="translate(26 86) rotate(-78) scale(.66) translate(-50 -40)" class="happy">${head(true)}</g>
+</g>
+</svg>`;
+const O=(d,w=7.2,wi=3.6)=>`<path d="${d}" stroke="${ink}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const W=(d,wi=3.6)=>`<path d="${d}" stroke="#fff" stroke-width="${wi}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const leg=(x,cls,far)=>{const up='M0 0L0 12',sh='M0 0L0 10L2.4 10.6';const c=far?'#efe6f4':'#fff';
+ return `<g transform="translate(${x} 52)"><g class="lg ${cls}">${O(up)}<g transform="translate(0 12)"><g class="sh ${cls}">${O(sh)}</g></g><path d="${up}" stroke="${c}" stroke-width="3.6" stroke-linecap="round"/><g transform="translate(0 12)"><g class="sh ${cls}"><path d="${sh}" stroke="${c}" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>`};
+const side=()=>`<svg viewBox="0 0 120 84" aria-hidden="true"><g class="bob">
+ ${leg(41,'p1',1)}${leg(71,'p2',1)}
+ <g class="stail">${O('M30 44C18 40 13 26 19 14c2-4 7-3 6 1')}${W('M30 44C18 40 13 26 19 14c2-4 7-3 6 1')}</g>
+ <g class="wing" style="transform-origin:52px 36px" fill="#fff" fill-opacity=".9" stroke="#7b54d6" stroke-width="1.3"><path d="M54 36C46 20 30 20 32 30c1 8 14 10 22 6Z"/><path d="M38 28c1-4 7-4 7 0 0 3-4 3-4 1" fill="none" stroke-width=".8"/></g>
+ <path d="M27 47c0-10 14-15 32-15 16 0 27 4 29 14 2 10-6 14-18 14H40c-9 0-13-5-13-13Z" fill="#fff" stroke="${ink}" stroke-width="2.2"/>
+ <path d="M44 56q8 3 18 0" fill="none" stroke="${ink}" stroke-width="1" stroke-linecap="round"/>
+ ${leg(35,'p2',0)}${leg(77,'p1',0)}
+ <g class="shead" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M82 20l-2-16 11 9ZM99 13l7-11 2 15Z" fill="#fff"/>
+  <path d="M82.5 9l.8 7 5-4ZM101.5 9l4-5 .5 7Z" fill="#ffc6dc" stroke="none"/>
+  <ellipse cx="94" cy="30" rx="17" ry="15.5" fill="#fff"/>
+  <path d="M78 41c6 4 14 5 22 2" fill="none" stroke="#e05a92" stroke-width="2.6"/>
+  <path d="M89 44l1.1 2.4 2.6.3-1.9 1.8.5 2.6-2.3-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3Z" fill="#ffd84d" stroke-width=".7"/>
+  <g class="eo" stroke="none"><circle cx="95" cy="28.5" r="2.7" fill="${ink}"/><circle cx="104.5" cy="28.5" r="2.4" fill="${ink}"/><circle cx="96" cy="27.5" r=".9" fill="#fff"/><circle cx="105.3" cy="27.5" r=".8" fill="#fff"/></g>
+  <path class="ec" d="M92 29.5q3-3.4 6 0M102 29.5q2.6-3 5.2 0" fill="none" stroke-width="1.8"/>
+  <path d="M108.4 32.4h2.4l-1.2 1.3Z" fill="#ff8fb8" stroke-width=".7"/>
+  <path d="M104.5 35.6q1.8 2.4 3.6 0q1.8 2.4 3.6 0" fill="none" stroke-width="1.4"/>
+  <ellipse cx="91" cy="35" rx="3.6" ry="1.9" fill="#ffb3d1" stroke="none"/><ellipse cx="109" cy="35.5" rx="2.4" ry="1.6" fill="#ffb3d1" stroke="none"/>
+  <path d="M111 33h9M111 36l8 2.5" fill="none" stroke-width=".9"/>
+  <path d="M100 17.5l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9Z" fill="#ffd84d" stroke-width=".7"/>
+ </g>
+</g></svg>`;
+const bean=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><circle r="6" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M0 4.2C-3 2.2-3.4 .2-2 -.6c.9-.5 1.6 0 2 .6.4-.6 1.1-1.1 2-.6 1.4.8 1 2.8-2 4.8Z" fill="#ff8fb8"/><circle cx="-2.8" cy="-3" r="1" fill="#ff8fb8"/><circle cx="0" cy="-3.8" r="1" fill="#ff8fb8"/><circle cx="2.8" cy="-3" r="1" fill="#ff8fb8"/></g>`;
+const belly=()=>`<svg viewBox="0 0 120 96" aria-hidden="true">
+ <g class="btail">${O('M88 74C100 84 112 82 114 70')}${W('M88 74C100 84 112 82 114 70')}</g>
+ <g class="wing" style="transform-origin:46px 70px" fill="#fff" fill-opacity=".9" stroke="#7b54d6" stroke-width="1.3"><path d="M46 70c-14 4-22 16-12 18 8 1 14-8 14-16Z"/></g>
+ <g class="kick">${O('M84 44L94 24')}${W('M84 44L94 24')}${bean(95,21,20)}</g>
+ <g class="kick b">${O('M94 56L110 44')}${W('M94 56L110 44')}${bean(112,42,55)}</g>
+ <g class="breathe"><path d="M30 44c8-16 36-22 58-10 14 8 18 26 8 36-12 10-38 10-54 0-12-8-17-16-12-26Z" fill="#fff" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>
+ <ellipse cx="64" cy="52" rx="15" ry="9" fill="#ffd6e7" transform="rotate(20 64 52)"/></g>
+ <g class="curl">${O('M46 40c-4-8 2-14 8-10')}${W('M46 40c-4-8 2-14 8-10')}${O('M58 36c-1-8 6-12 10-7')}${W('M58 36c-1-8 6-12 10-7')}
+  <circle cx="54.5" cy="31" r="1.4" fill="#ff8fb8"/><circle cx="67.5" cy="29.5" r="1.4" fill="#ff8fb8"/></g>
+ <g class="lolhead" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 50L4 62l16-4ZM28 56l-2 15 11-10Z" fill="#fff"/>
+  <path d="M10 56l-3 4 6-1.5ZM28 62l-.5 5 4-4Z" fill="#ffc6dc" stroke="none"/>
+  <ellipse cx="24" cy="44" rx="17" ry="15" fill="#fff" transform="rotate(-30 24 44)"/>
+  <path d="M40 34c-5-4-12-4-16 0" fill="none" stroke="#e05a92" stroke-width="2.6"/>
+  <path d="M14 40q3.5 3 7 .6M25 34q3.5 3 7 .6" fill="none" stroke-width="1.8"/>
+  <path d="M15 33q1.6-2.6 3.6-.6q1.6-2.6 3.6-.6" fill="none" stroke-width="1.4"/>
+  <ellipse cx="13" cy="46" rx="3.4" ry="1.8" fill="#ffb3d1" stroke="none" transform="rotate(-30 13 46)"/><ellipse cx="32" cy="41" rx="3.4" ry="1.8" fill="#ffb3d1" stroke="none" transform="rotate(-30 32 41)"/>
+  <path d="M19 52l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9Z" fill="#ffd84d" stroke-width=".7"/>
+ </g>
+</svg>`;
+const stages=[['walk2','Walking','Side view, with a real cat walk: diagonal legs move together, her tail is up and her head bobs a little.',side],
+ ['wave happy','Saying hello','Sits and waves a paw with happy eyes, for when you open Calerit or finish your day.',cat],
+ ['sit happy','Cosy loaf','Sits and squishes as she breathes. This is how she rests or naps.',cat],
+ ['rub happy','Belly rubs','Lies on her back with her paws curled, toe beans up and eyes closed, kicking happily while you pet her.',belly]];
+const grid=document.getElementById('grid');
+grid.innerHTML=stages.map(([c,t,p,f])=>`<div class="card"><div class="stage" tabindex="0" role="button" aria-label="Pet the cat: ${t}"><div class="mover ${c}">${f()}</div></div><div class="info"><h2>${t}</h2><p>${p}</p></div></div>`).join('');
+const wb=document.getElementById('wings');
+wb.addEventListener('click',()=>{const on=wb.getAttribute('aria-pressed')!=='true';wb.setAttribute('aria-pressed',on);wb.textContent=on?'Fairy wings on':'Fairy wings off';document.body.classList.toggle('nowings',!on)});
+const heart=st=>{for(let i=0;i<3;i++)setTimeout(()=>{const h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('viewBox','0 0 20 20');h.classList.add('heart');h.innerHTML='<path d="M10 18S1 12 1 6.5A4.5 4.5 0 0 1 10 4a4.5 4.5 0 0 1 9 2.5C19 12 10 18 10 18Z" fill="'+['#d9467f','#7b54d6','#ff9cc3'][i]+'"/>';const m=st.querySelector('.mover');h.style.left=(m.offsetLeft+50+Math.random()*30-15)+'px';h.style.bottom='120px';h.style.setProperty('--dx',(Math.random()*40-20)+'px');st.appendChild(h);setTimeout(()=>h.remove(),1500)},i*140)};
+grid.querySelectorAll('.stage').forEach(st=>{st.addEventListener('click',()=>heart(st));st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();heart(st)}})});
+// walker moves across its stage
+const w=grid.querySelector('.mover.walk2'),wsv=w.querySelector('svg');let x=0,dir=1,last=performance.now();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(t){const dt=Math.min(.1,(t-last)/1000);last=t;const max=w.parentNode.clientWidth/2-80;
+ if(!still)x+=dir*30*dt;if(x>max){x=max;dir=-1}if(x<-max){x=-max;dir=1}
+ w.style.transform=`translateX(${x}px)`;wsv.style.transform=dir<0?'scaleX(-1)':'';requestAnimationFrame(step)}
+requestAnimationFrame(step);
+}
+</script>
+</body></html>
