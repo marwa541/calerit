@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calerit</title>
-<meta name="claude:search" content="Calerit, an elegant to-do planner covering December 10, 2026 to January 31, 2027, with a checklist for every day. You add, tick, edit and delete tasks, give each day your own name, create separate named to-do lists with deadlines that appear on the calendar days, follow a progress line, a streak and a productivity chart, and a finished day gets a quiet sparkle celebration. The name is drawn in tiny hearts that scatter under the cursor. Styled like a fine printed almanac in butter yellow, rose and violet, with a white line-drawn fairy-winged cat called Étoile that follows the cursor with its eyes, twitches its ears and purrs, plus a tiny side-view Étoile that walks along the page, encourages you based on your progress, and purrs with floating hearts when touched.">
+<meta name="claude:search" content="Calerit, an elegant to-do planner covering December 10, 2026 to January 31, 2027, with a checklist for every day. You add, tick, edit and delete tasks, give each day your own name, create separate named to-do lists with deadlines that appear on the calendar days, follow a progress line, a streak and a productivity chart, and a finished day gets a quiet sparkle celebration. The name is drawn in tiny hearts that scatter under the cursor. The page is a painted sky that travels from golden morning clouds through starry night to a new year's sunrise, each day card has its own little sky and the real moon phase, finished days earn gold stars, with a night mode and French; and a soft white 3D fairy-winged cat called Étoile that follows the cursor with its eyes, twitches its ears and purrs, plus a tiny side-view Étoile that walks along the page, encourages you based on your progress, and purrs with floating hearts when touched.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -315,12 +315,36 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 .b em{display:none}
 .dl span:nth-child(even){visibility:hidden}
 }
+/* 3D Étoile: canvases sit over the drawn cats, which stay as the fallback */
+.cat3d{position:absolute;pointer-events:none;display:none}
+.has3d .cat3d{display:block}
+.cat3d,.pet .cat3d{animation:none!important}
+.has3d .head{grid-template-columns:minmax(260px,350px) minmax(0,1fr)}
+.has3d .catcol{max-width:350px}
+.has3d .moon{max-width:350px;aspect-ratio:350/300;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.cat3d.big{inset:0;width:100%;height:100%}
+.has3d #moonCat .cat>:not(.prr):not(:first-child){display:none}
+.has3d #moonCat{position:relative}
+.has3d #moonCat .cat>g:first-child{transform:scale(1.1);transform-origin:152px 140px}
+.has3d #moonCat .prr{translate:34px -26px}
+.has3d .plate.band{padding-top:clamp(108px,10vw,122px)}
+.has3d .pet{width:132px;height:112px}
+.has3d .pet>svg{display:none}
+.cat3d.small{left:-12px;bottom:-4px;width:156px;height:134px}
+.pcat3d{position:relative;width:250px;height:215px;margin:-6px auto 4px;display:none}
+.has3d .pcat3d{display:block}.has3d #pcat{display:none}
+.cat3d.mid{inset:0;width:100%;height:100%}
+.zz3{position:absolute;right:14px;top:4px;font:italic 500 19px/1 "Cormorant Garamond",Georgia,serif;color:var(--violet);display:none}
+.has3d .pet.sleep .zz3{display:block}
+@media(max-width:760px){.has3d .head{grid-template-columns:minmax(0,1fr)}.has3d .moon,.has3d .catcol{max-width:300px}.has3d .plate.band{padding-top:132px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="sky.css">
 <style id="curStyle"></style>
 </head>
 <body>
 <header class="band plate">
+ <div class="sky" aria-hidden="true"><canvas class="stars"></canvas><i class="sun"></i><span class="bigmoon" id="bigMoon"></span><i class="lay far"></i><i class="puff p1"></i><i class="puff p2"></i><i class="puff p3"></i><i class="gem g1"></i><i class="gem g2"></i><i class="gem g3"></i><i class="gem g4"></i><i class="gem g5"></i><i class="gem g6"></i><i class="lay near"></i></div>
  <button class="theme" id="setBtn" type="button" aria-expanded="false" aria-controls="sets" aria-label="Settings"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2" fill="#ffd84d"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
  <div class="sets" id="sets" role="dialog" aria-labelledby="setsTitle">
   <h3><span id="setsTitle" data-i18n="setTitle">Settings</span><button class="x" id="setsClose" type="button" aria-label="Close">×</button></h3>
@@ -340,6 +364,7 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
  </div>
  <div class="wrap head">
   <div class="catcol">
+  <i class="seat" aria-hidden="true"></i>
   <div class="moon" id="moonBox" role="button" tabindex="0" aria-label="Pet the cat">
    <p class="say cloud" id="say" aria-live="polite"><span class="t"></span><i class="c1"></i><i class="c2"></i></p>
    <svg viewBox="0 0 304 280" id="moonCat" aria-hidden="true">
@@ -452,10 +477,11 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 </section>
 
 <section class="band chart">
+ <div class="sky" aria-hidden="true"><canvas class="stars"></canvas><i class="dusk1"></i><i class="shoot"></i><i class="lay near"></i></div>
  <div class="wrap">
   <div class="bar">
    <h2 id="chartTitle">Your December, <i>day by day</i></h2>
-   <div class="legend"><span><i style="background:#ffe773"></i><em data-i18n="lgDone" style="font-style:normal">Done</em></span><span><i style="background:#ff9cc3"></i><em data-i18n="lgFull" style="font-style:normal">Whole day done</em></span><span><i style="border:1px solid #f7eefc88"></i><em data-i18n="lgPlan" style="font-style:normal">Planned</em></span></div>
+   <div class="legend"><span><i class="lg1"></i><em data-i18n="lgDone" style="font-style:normal">Done</em></span><span><i class="lg2"></i><em data-i18n="lgFull" style="font-style:normal">Whole day done</em></span><span><i class="lg3"></i><em data-i18n="lgPlan" style="font-style:normal">Planned</em></span></div>
   </div>
   <div class="bars" id="bars"></div>
   <div class="dl" id="dlabels"></div>
@@ -464,7 +490,7 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 </section>
 </main>
 
-<footer class="band foot"><b id="footMsg">Almost there, the year is nearly done.</b><span data-i18n="foot">Calerit, made for a sparkly end of 2026 and a bright start to 2027.</span></footer>
+<footer class="band foot"><div class="sky" aria-hidden="true"><i class="sun"></i><i class="lay near"></i></div><b id="footMsg">Almost there, the year is nearly done.</b><span data-i18n="foot">Calerit, made for a sparkly end of 2026 and a bright start to 2027.</span></footer>
 
 <button class="pet" id="pet" type="button" aria-label="Pet the cat">
  <svg viewBox="0 0 120 84" aria-hidden="true"><g class="bodyb">
@@ -492,6 +518,7 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
    <text class="zz" x="108" y="6" font-family="Cormorant Garamond,serif" font-style="italic" font-size="14" fill="var(--violet)" stroke="none">z z</text>
   </g>
  </g></svg>
+ <span class="zz3" aria-hidden="true">z z</span>
 </button>
 <div class="bub cloud" id="bub"><span class="t"></span><i class="c1"></i><i class="c2"></i></div>
 
@@ -576,7 +603,17 @@ const dueOpts=v=>MONTHS.map(m=>`<optgroup label="${tr(m.name)} ${m.year}">${rang
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const list=d=>state.days[key(d)]||(state.days[key(d)]=[]);
 const full=d=>{const l=state.days[key(d)]||[];return l.length>0&&l.every(x=>x.done)};
-const sealPath='M15 1c1 8 3 11 14 14-11 3-13 6-14 14-1-8-3-11-14-14C12 12 14 9 15 1Z';
+// ---- every day has its own sky: the colours travel through the month, and the moon is the real one for that night ----
+const SKY=(()=>{
+ const stops=['#ffe27a','#ffd59a','#ffc1bb','#ffb4d3','#dcb6f7','#bfa6fb'],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const at=t=>{t=Math.max(0,Math.min(.9999,t))*(stops.length-1);const i=t|0,f=t-i,a=rgb(stops[i]),b=rgb(stops[i+1]);return`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*f)).join(',')})`};
+ const month=d=>MONTHS.find(m=>d>=m.from&&d<=m.to)||MONTHS[0],dark=d=>d===month(d).to;
+ const phase=d=>{const days=(Date.UTC(YEAR,11,d,21)-Date.UTC(2000,0,6,18,14))/864e5;return(days/29.530588853%1+1)%1}; // 0 new, .5 full
+ const names={en:['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'],fr:['Nouvelle lune','Premier croissant','Premier quartier','Lune gibbeuse croissante','Pleine lune','Lune gibbeuse décroissante','Dernier quartier','Dernier croissant']};
+ const moon=d=>{const p=phase(d),wax=p<.5,q=wax?p:1-p,rx=Math.abs(Math.cos(2*Math.PI*q))*50,n=tr(names)[Math.round(p*8)%8];
+  return`<svg class="moonp" viewBox="0 0 100 100" role="img" aria-label="${n}"><title>${n}</title><image href="art/moon.webp" width="100" height="100"/><path d="M50 -1A51 51 0 0 0 50 101A${rx.toFixed(1)} 51 0 0 ${q<.25?0:1} 50 -1Z"${wax?'':' transform="translate(100 0) scale(-1 1)"'}/></svg>`};
+ return{dark,moon,style:d=>{const m=month(d),t=(d-m.from)/(m.to-m.from);return`--a:${at(t-.10)};--b:${at(t+.16)};--tx:${-(d*137%440)}px`}};
+})();
 
 function card(d){
  const l=list(d),dn=l.filter(x=>x.done).length,pct=l.length?Math.round(dn/l.length*100):0;
@@ -584,10 +621,10 @@ function card(d){
  const dues=[];(state.lists||[]).forEach(L=>L.items.forEach(x=>{if(x.due===d)dues.push([L,x])}));
  const cls=['day',d===todayNum?'today':'',d===selDay?'sel':'',d<todayNum?'past':'',full(d)?'done':''].join(' ');
  const items=l.length?l.map(x=>`<li class="${x.done?'on':''}" data-id="${x.id}"><input type="checkbox" class="ck" aria-label="Done: ${esc(x.t)}" ${x.done?'checked':''}><span class="tx">${esc(x.t)}</span><button class="del" type="button" aria-label="Delete ${esc(x.t)}">×</button></li>`).join(''):`<li class="empty">${d<todayNum?tr({en:'nothing planned',fr:'rien de prévu'}):tr({en:'a blank page, nothing yet',fr:'une page blanche, rien encore',mix:'a blank page, rien encore'})}</li>`;
- return `<article class="${cls}" id="d${d}" data-d="${d}">
+ return `<article class="${cls}${SKY.dark(d)?' dusk':''}" id="d${d}" data-d="${d}" style="${SKY.style(d)}">
  ${d===todayNum?`<span class="tag">${tr({en:'today',fr:'aujourd’hui',mix:'aujourd’hui'})}</span>`:''}
  <div class="dh"><span class="num">${dom(d)}</span><span class="wd">${wd}<small class="dname" contenteditable="true" spellcheck="false" data-ph="${tr({en:'name this day',fr:'nomme ce jour'})}" role="textbox" aria-label="${tr({en:'Name for',fr:'Nom du'})} ${dateName(d)}">${esc((state.names||{})[key(d)]||'')}</small></span>
- <svg class="seal" viewBox="0 0 30 30" aria-label="${full(d)?'Day complete':'Day not complete'}"><path d="${sealPath}"/></svg></div>
+ ${SKY.moon(d)}<span class="seal" role="img" aria-label="${full(d)?'Day complete':'Day not complete'}"></span></div>
  <div class="tline"><i style="width:${pct}%"></i></div>
  <div class="cnt">${l.length?tr({en:`${dn} of ${l.length} done`,fr:`${dn} sur ${l.length} faites`}):tr({en:'no tasks yet',fr:'pas encore de tâches'})}${dues.length?` · ${dues.length} ${dues.length===1?tr({en:'deadline',fr:'échéance'}):tr({en:'deadlines',fr:'échéances'})}`:''}</div>
  <ul>${items}</ul>
@@ -623,7 +660,7 @@ function chart(){
  $('bars').innerHTML=days.map(d=>{
   const l=state.days[key(d)]||[],dn=l.filter(x=>x.done).length,p=l.length?Math.round(dn/l.length*100):0;
   if(dn>best){best=dn;bestD=d}if(full(d))doneDays++;
-  return `<a class="b ${d===todayNum?'today':''} ${full(d)?'full':''}" href="#d${d}" title="${tr({en:`${dateName(d)}: ${dn} of ${l.length} done`,fr:`${dateName(d)} : ${dn} sur ${l.length} faites`})}">${l.length?`<em>${p}%</em>`:''}<div class="tot" style="height:${l.length/max*84}%"><div class="dn" style="height:${l.length?dn/l.length*100:0}%"></div></div></a>`;
+  return `<a class="b ${d===todayNum?'today':''} ${full(d)?'full':''}" href="#d${d}" title="${tr({en:`${dateName(d)}: ${dn} of ${l.length} done`,fr:`${dateName(d)} : ${dn} sur ${l.length} faites`})}">${l.length?`<em>${p}%</em>`:''}<div class="tot${l.length?'':' nil'}" style="height:${l.length/max*84}%"><div class="dn" style="height:${l.length?dn/l.length*100:0}%"></div></div></a>`;
  }).join('');
  $('bars').style.setProperty('--n',days.length);$('dlabels').style.setProperty('--n',days.length);
  $('dlabels').innerHTML=days.map(d=>`<span class="${d===todayNum?'t':''}">${dom(d)}</span>`).join('');
@@ -652,11 +689,10 @@ function celebrate(d){
  p.classList.add('show');
  celebrate.cat&&celebrate.cat();
  queueLook();
- const cols=['#ffe773','var(--rose)','var(--violet)'];
  for(let i=0;i<22;i++){
   const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
   s.setAttribute('viewBox','-10 -10 20 20');s.classList.add('spk');
-  s.innerHTML=`<use href="#spk4" fill="${cols[i%3]}"/>`;
+  s.innerHTML=`<image href="art/${['glint','star','crystal','heart'][i%4]}.webp" x="-10" y="-10" width="20" height="20"/>`;
   const a=Math.random()*Math.PI*2,r=150+Math.random()*200;
   s.style.left=(innerWidth/2-9)+'px';s.style.top=(innerHeight/2-9)+'px';
   s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');
@@ -758,7 +794,7 @@ const maxX=()=>Math.max(8,innerWidth-128);
 let bubT;
 function say(t,ms=2800){
  if(cat.off)return;
- bub.querySelector('.t').textContent=t;bub.style.left=(cat.x+60)+'px';bub.style.bottom='108px';bub.classList.add('show');
+ bub.querySelector('.t').textContent=t;bub.style.left=(cat.x+60)+'px';bub.style.bottom=document.documentElement.classList.contains('has3d')?'140px':'108px';bub.classList.add('show');
  clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('show'),ms);
 }
 function mode(m,ms){
@@ -768,7 +804,7 @@ function mode(m,ms){
 function heart(x,b){
  const h=document.createElementNS('http://www.w3.org/2000/svg','svg');
  h.setAttribute('viewBox','0 0 20 20');h.classList.add('heart');
- h.innerHTML=`<path d="M10 18S1 12 1 6.5A4.5 4.5 0 0 1 10 4a4.5 4.5 0 0 1 9 2.5C19 12 10 18 10 18Z" fill="${['var(--rose)','var(--violet)','#ff9cc3'][Math.floor(Math.random()*3)]}"/>`;
+ h.innerHTML='<image href="art/heart.webp" width="20" height="20"/>';
  h.style.left=(x??cat.x+rnd(40,100))+'px';h.style.bottom=(b??rnd(56,76))+'px';h.style.setProperty('--dx',rnd(-30,30)+'px');
  document.body.appendChild(h);setTimeout(()=>h.remove(),1600);
 }
@@ -906,12 +942,13 @@ moonBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preven
  const R=46;
  function colours(){
   const probe=document.createElement('span');document.body.appendChild(probe);
-  const out=['var(--ink)','var(--rose)','var(--violet)'].map(c=>{probe.style.color=c;return getComputedStyle(probe).color});
+  const mix=k=>`color-mix(in srgb,var(--violet) ${k}%,var(--ink))`;
+  const out=['var(--rose)','color-mix(in srgb,var(--rose) 55%,var(--violet))','var(--gold)',...[70,60,50,40,30,20,10,0].map(mix)].map(c=>{probe.style.color=c;return getComputedStyle(probe).color});
   probe.remove();return out;
  }
  function sprite(c,s){
   const o=document.createElement('canvas');o.width=o.height=Math.ceil(s);const g=o.getContext('2d');
-  g.scale(s/20,s/20);g.fillStyle=c;g.fill(new Path2D('M10 18S1 12 1 6.5A4.5 4.5 0 0 1 10 4a4.5 4.5 0 0 1 9 2.5C19 12 10 18 10 18Z'));return o;
+  g.scale(s/20,s/20);g.fillStyle=c;g.fill(new Path2D('M10 18S1 12 1 6.5A4.5 4.5 0 0 1 10 4a4.5 4.5 0 0 1 9 2.5C19 12 10 18 10 18Z'));if(s>7){g.fillStyle='#ffffff66';g.beginPath();g.ellipse(6,6,2.6,1.7,-.7,0,7);g.fill()}return o;
  }
  function build(intro){
   W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;
@@ -936,7 +973,7 @@ moonBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preven
    const hf=Math.floor(step/2),hit=d=>{for(const[ox,oy]of[[0,0],[hf,0],[0,hf],[hf,hf]]){const xx=x+ox,yy=y+oy;if(xx<W&&yy<H&&d[(yy*W+xx)*4+3]>120)return true}return false};
    const inH=hit(hdata);
    if(inH||hit(data)){
-    const r=Math.random(),c=inH?(r<.8?1:2):(r<.86?0:r<.95?1:2);
+    const r=Math.random(),c=inH?(r<.78?0:1):r<.05?0:r<.075?2:3+Math.max(0,Math.min(7,Math.floor((y-(yb-fs*.68)+(Math.random()-.5)*fs*.12)/(fs*.68)*8)));
     const q=old[P.length];
     P.push({hx:x,hy:y,x:intro?Math.random()*W:q?q.x:x,y:intro?Math.random()*H:q?q.y:y,vx:0,vy:0,c});
    }
@@ -971,6 +1008,7 @@ moonBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preven
 }
 
 // footer message that changes with the date
+$('bigMoon').innerHTML=SKY.moon(todayNum);
 function footMsg(){const d=Math.min(Math.max(todayNum,1),63);
  $('footMsg').textContent=d<=13?tr({en:'Almost there. Only a few days of the year left, so make them count.',fr:'Presque fini. Il reste quelques jours dans l’année, fais-les compter.'})
   :d<=16?tr({en:'You are already halfway through December. Keep going.',fr:'Tu es déjà à la moitié de décembre. Continue.'})
@@ -1101,5 +1139,7 @@ render();queueLook();
 setTimeout(()=>sayMoon(coach(),6500),1400);
 }
 </script>
+<script src="sky.js"></script>
+<script type="module" src="etoile3d/site.js"></script>
 </body>
 </html>
