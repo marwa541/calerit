@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calerit</title>
-<meta name="claude:search" content="Calerit, an elegant December to-do planner covering December 10 to 31, with a checklist for every day. You add, tick, edit and delete tasks, give each day your own name, create separate named to-do lists with deadlines that appear on the calendar days, follow a progress line, a streak and a productivity chart, and a finished day gets a quiet sparkle celebration. The name is drawn in tiny hearts that scatter under the cursor. Styled like a fine printed almanac in butter yellow, rose and violet, with a white line-drawn fairy-winged cat called Étoile that follows the cursor with its eyes, twitches its ears and purrs, plus a tiny side-view Étoile that walks along the page, encourages you based on your progress, and purrs with floating hearts when touched.">
+<meta name="claude:search" content="Calerit, an elegant to-do planner covering December 10, 2026 to January 31, 2027, with a checklist for every day. You add, tick, edit and delete tasks, give each day your own name, create separate named to-do lists with deadlines that appear on the calendar days, follow a progress line, a streak and a productivity chart, and a finished day gets a quiet sparkle celebration. The name is drawn in tiny hearts that scatter under the cursor. Styled like a fine printed almanac in butter yellow, rose and violet, with a white line-drawn fairy-winged cat called Étoile that follows the cursor with its eyes, twitches its ears and purrs, plus a tiny side-view Étoile that walks along the page, encourages you based on your progress, and purrs with floating hearts when touched.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -150,6 +150,11 @@ h1{margin:0}
 .pupil{transition:transform .08s linear}
 
 /* month */
+.months{display:flex;gap:6px 28px;flex-wrap:wrap;margin:0 0 18px}
+.months button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;min-height:44px;font:500 28px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--soft)}
+.months button:hover{color:var(--ink)}
+.months button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--rose)}
+.months small{font:italic 400 18px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:oldstyle-nums;color:var(--violet);margin-left:4px}
 .bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between;margin-bottom:22px}
 h2{font:500 clamp(32px,4vw,44px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0;letter-spacing:-.015em;text-wrap:balance}
 h2 i{color:var(--rose)}
@@ -212,7 +217,7 @@ form button{border:0;background:none;color:var(--violet);font-size:26px;font-wei
 .lname:empty::before{content:attr(data-ph);color:var(--soft);font-style:italic}
 .ldel{border:0;background:none;color:var(--soft);font:400 13px Jost,sans-serif;padding:8px 0 8px 8px;min-height:36px}
 .ldel:hover{color:var(--rose)}
-.duesel{appearance:none;-webkit-appearance:none;border:1px solid var(--rule);background:transparent;border-radius:999px;font:500 13px/1 Jost,sans-serif;color:var(--soft);padding:6px 11px;min-height:30px;margin-top:6px;flex:none;cursor:pointer;max-width:8.5em}
+.duesel{appearance:none;-webkit-appearance:none;border:1px solid var(--rule);background:transparent;border-radius:999px;font:500 13px/1 Jost,sans-serif;color:var(--soft);padding:6px 11px;min-height:30px;margin-top:6px;flex:none;cursor:pointer;max-width:10.5em}
 .duesel:hover{border-color:var(--ink);color:var(--ink)}
 .duesel.set{border-color:var(--violet);color:var(--violet)}
 .duesel.late{border-color:var(--rose);color:var(--rose)}
@@ -233,7 +238,7 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 .chart .note{color:#c9b6d6}
 .legend{display:flex;gap:18px;font-size:14px;color:#c9b6d6;flex-wrap:wrap}
 .legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
-.bars{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:4px;height:220px;align-items:end;border-bottom:1px solid #f7eefc55}
+.bars{display:grid;grid-template-columns:repeat(var(--n,22),minmax(0,1fr));gap:4px;height:220px;align-items:end;border-bottom:1px solid #f7eefc55}
 .b{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-decoration:none;color:inherit}
 .b .tot{width:min(70%,22px);border:1px solid #f7eefc66;border-bottom:0;display:flex;align-items:flex-end;min-height:2px}
 .b .dn{width:100%;background:#ffe773;transition:height .5s}
@@ -241,7 +246,7 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 .b.today .tot{border-color:#ffe773}
 .b em{font-style:normal;font-size:13px;margin-bottom:4px;color:#c9b6d6;white-space:nowrap}
 .b:hover em{color:#fff}
-.dl{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center;font:500 17px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:oldstyle-nums;color:#c9b6d6}
+.dl{display:grid;grid-template-columns:repeat(var(--n,22),minmax(0,1fr));gap:4px;margin-top:8px;text-align:center;font:500 17px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:oldstyle-nums;color:#c9b6d6}
 .dl .t{color:#ffe773}
 .foot{text-align:center;color:var(--soft);font-size:14px}
 .foot b{display:block;font:italic 400 26px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
@@ -424,9 +429,10 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
     <button class="lnk" id="catToggle" type="button" aria-pressed="true">Send kitty to nap</button>
    </div>
   </div>
+  <div class="months" id="months" role="group" aria-label="Month"></div>
   <div class="month-stats">
    <div class="stats">
-    <div class="stat"><b id="sLeft">22</b><span data-i18n="sLeft">days left in December</span></div>
+    <div class="stat"><b id="sLeft">22</b><span id="sLeftL">days left in December</span></div>
     <div class="stat r"><b id="sDone">0</b><span data-i18n="sDone">tasks done</span></div>
     <div class="stat v"><b id="sStreak">0</b><span data-i18n="sStreak">day streak</span></div>
     <div class="stat"><b id="sPct">0%</b><span data-i18n="sPct">of the month</span><div class="line"><i id="mPct" style="width:0"></i></div></div>
@@ -458,7 +464,7 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 </section>
 </main>
 
-<footer class="band foot"><b id="footMsg">Almost there, the year is nearly done.</b><span data-i18n="foot">Calerit, made for a sparkly end of 2026.</span></footer>
+<footer class="band foot"><b id="footMsg">Almost there, the year is nearly done.</b><span data-i18n="foot">Calerit, made for a sparkly end of 2026 and a bright start to 2027.</span></footer>
 
 <button class="pet" id="pet" type="button" aria-label="Pet the cat">
  <svg viewBox="0 0 120 84" aria-hidden="true"><g class="bodyb">
@@ -501,19 +507,24 @@ li.on .tx2{text-decoration:line-through;text-decoration-color:var(--rose);color:
 <script>
 {
 const KEY='mon-decembre-2026-v1';
-const YEAR=2026,FIRST=10,LAST=31;
+// Days are numbered from December 1, 2026 and keep counting into January: 31 = December 31, 32 = January 1, 62 = January 31.
+const YEAR=2026,FIRST=10,LAST=62;
+const MONTHS=[{from:10,to:31,year:2026,name:{en:'December',fr:'décembre'}},{from:32,to:62,year:2027,name:{en:'January',fr:'janvier'}}];
 // ---- language: en = English, fr = Français, mix = English with French and Darija ----
 let LANG='mix';
 const tr=o=>o[LANG]!==undefined?o[LANG]:o.en;
 const pickL=o=>{const a=tr(o);return a[Math.floor(Math.random()*a.length)]};
 const WDS={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],fr:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi']};
-const wdName=n=>tr(WDS)[new Date(YEAR,11,n).getDay()];
+const dateOf=n=>new Date(YEAR,11,n);
+const dom=n=>dateOf(n).getDate();
+const monthOf=n=>n>31?1:0;
+const dateName=n=>{const m=tr(MONTHS[monthOf(n)].name),d=dom(n);return tr({en:`${m} ${d}`,fr:`${d===1?'1er':d} ${m}`})};
+const wdName=n=>tr(WDS)[dateOf(n).getDay()];
 const CHEERS={en:['Congrats','Well done','Amazing','Wonderful','So proud','Hats off'],fr:['Félicitations','Bravo','Magnifique','Superbe','Chapeau','Génial'],mix:['Mabrouk','Bravo 3lik','Tbarkallah','Magnifique','Zwin bzaf','Chapeau']};
 const MSGS={en:['Every box ticked. You’ve got this.','Great work. Rest well tonight.','Another star for your streak.','The cat is very proud of you.'],fr:['Toutes les cases cochées. Tu gères.','Beau travail. Repose-toi bien ce soir.','Une étoile de plus pour ta série.','Le chat est très fier de toi.'],mix:['Every box ticked. Tu gères.','Khdma zwina. Rest well tonight.','Another star for your streak.','The cat is very proud of you.']};
 const STATIC={
  slogan:{en:'A little list a day, and a cat who believes in you.',fr:'Une petite liste par jour, et un chat qui croit en toi.'},
  goToday:{en:'Jump to today',fr:'Aller à aujourd’hui'},
- sLeft:{en:'days left in December',fr:'jours restants en décembre'},
  sDone:{en:'tasks done',fr:'tâches faites'},
  sStreak:{en:'day streak',fr:'jours d’affilée'},
  sPct:{en:'of the month',fr:'du mois'},
@@ -523,7 +534,7 @@ const STATIC={
  createList:{en:'Create to-do list',fr:'Créer la to-do list'},
  lgDone:{en:'Done',fr:'Fait'},lgFull:{en:'Whole day done',fr:'Journée complète'},lgPlan:{en:'Planned',fr:'Prévu'},
  note2:{en:'Each column is one day: its height is how many tasks you planned, the fill is how many you finished.',fr:'Chaque colonne est un jour : sa hauteur montre combien de tâches tu as prévues, le remplissage combien tu en as terminé.'},
- foot:{en:'Calerit, made for a sparkly end of 2026.',fr:'Calerit, fait pour une fin 2026 pleine d’étoiles.'},
+ foot:{en:'Calerit, made for a sparkly end of 2026 and a bright start to 2027.',fr:'Calerit, fait pour une fin 2026 pleine d’étoiles et un beau début 2027.'},
  undo:{en:'Undo',fr:'Annuler'},
  catPh:{en:'give me a name',fr:'donne-moi un nom'},
  setTitle:{en:'Settings',fr:'Réglages'},
@@ -537,10 +548,12 @@ const STATIC={
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key=d=>`${YEAR}-12-${String(d).padStart(2,'0')}`;
-const days=[];for(let d=FIRST;d<=LAST;d++)days.push(d);
+const key=d=>{const t=dateOf(d);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
 const now=new Date();
-const todayNum=(now.getFullYear()===YEAR&&now.getMonth()===11)?now.getDate():(now<new Date(YEAR,11,1)?0:99);
+const todayNum=now<dateOf(1)?0:now>=dateOf(LAST+1)?99:now.getMonth()===11?now.getDate():31+now.getDate();
+const range=m=>{const a=[];for(let d=m.from;d<=m.to;d++)a.push(d);return a};
+// the month on screen; opens on the month we are in
+let view=monthOf(todayNum),days=range(MONTHS[view]);
 const numW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','twenty-one','twenty-two'];
 
 let state;
@@ -552,14 +565,14 @@ if(!state||!state.days){
  state.days[key(t)]=[
   {id:1,t:'Drink 6 glasses of water',done:true},
   {id:2,t:'Crochet 10 rows of the scarf',done:false},
-  {id:3,t:'Make my holiday gift list',done:false}];
+  {id:3,t:t>31?'Write my wishes for 2027':'Make my holiday gift list',done:false}];
  if(t<LAST)state.days[key(t+1)]=[{id:4,t:'Walk at golden hour',done:false}];
 }
 let nextId=Date.now();
 let selDay=todayNum;
 function pickDay(d){selDay=d;document.querySelectorAll('#grid .day').forEach(el=>el.classList.toggle('sel',+el.dataset.d===d))}
 const hooks={};
-const dueOpts=v=>days.map(n=>`<option value="${n}" ${v===n?'selected':''}>${tr({en:'due',fr:'pour'})} ${wdName(n).slice(0,3)} ${n}</option>`).join('');
+const dueOpts=v=>MONTHS.map(m=>`<optgroup label="${tr(m.name)} ${m.year}">${range(m).map(n=>`<option value="${n}" ${v===n?'selected':''}>${tr({en:'due',fr:'pour'})} ${wdName(n).slice(0,3)} ${dom(n)} ${tr(m.name).slice(0,3)}</option>`).join('')}</optgroup>`).join('');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const list=d=>state.days[key(d)]||(state.days[key(d)]=[]);
 const full=d=>{const l=state.days[key(d)]||[];return l.length>0&&l.every(x=>x.done)};
@@ -573,13 +586,13 @@ function card(d){
  const items=l.length?l.map(x=>`<li class="${x.done?'on':''}" data-id="${x.id}"><input type="checkbox" class="ck" aria-label="Done: ${esc(x.t)}" ${x.done?'checked':''}><span class="tx">${esc(x.t)}</span><button class="del" type="button" aria-label="Delete ${esc(x.t)}">×</button></li>`).join(''):`<li class="empty">${d<todayNum?tr({en:'nothing planned',fr:'rien de prévu'}):tr({en:'a blank page, nothing yet',fr:'une page blanche, rien encore',mix:'a blank page, rien encore'})}</li>`;
  return `<article class="${cls}" id="d${d}" data-d="${d}">
  ${d===todayNum?`<span class="tag">${tr({en:'today',fr:'aujourd’hui',mix:'aujourd’hui'})}</span>`:''}
- <div class="dh"><span class="num">${d}</span><span class="wd">${wd}<small class="dname" contenteditable="true" spellcheck="false" data-ph="${tr({en:'name this day',fr:'nomme ce jour'})}" role="textbox" aria-label="Name for December ${d}">${esc((state.names||{})[key(d)]||'')}</small></span>
+ <div class="dh"><span class="num">${dom(d)}</span><span class="wd">${wd}<small class="dname" contenteditable="true" spellcheck="false" data-ph="${tr({en:'name this day',fr:'nomme ce jour'})}" role="textbox" aria-label="${tr({en:'Name for',fr:'Nom du'})} ${dateName(d)}">${esc((state.names||{})[key(d)]||'')}</small></span>
  <svg class="seal" viewBox="0 0 30 30" aria-label="${full(d)?'Day complete':'Day not complete'}"><path d="${sealPath}"/></svg></div>
  <div class="tline"><i style="width:${pct}%"></i></div>
  <div class="cnt">${l.length?tr({en:`${dn} of ${l.length} done`,fr:`${dn} sur ${l.length} faites`}):tr({en:'no tasks yet',fr:'pas encore de tâches'})}${dues.length?` · ${dues.length} ${dues.length===1?tr({en:'deadline',fr:'échéance'}):tr({en:'deadlines',fr:'échéances'})}`:''}</div>
  <ul>${items}</ul>
  ${dues.length?`<div class="dues"><div class="dlab">${tr({en:'Deadlines',fr:'Échéances'})}</div><ul>${dues.map(([L,x])=>`<li class="${x.done?'on':''}" data-l="${L.id}" data-id="${x.id}"><input type="checkbox" class="ck dck" aria-label="Done: ${esc(x.t)}" ${x.done?'checked':''}><span class="tx2">${esc(x.t)}</span><span class="from">${esc(L.name)}</span></li>`).join('')}</ul></div>`:''}
- <form><input id="in${d}" placeholder="${tr({en:'Add a task',fr:'Ajoute une tâche'})}" aria-label="New task for December ${d}" maxlength="140" autocomplete="off"><button type="submit" aria-label="Add task">+</button></form>
+ <form><input id="in${d}" placeholder="${tr({en:'Add a task',fr:'Ajoute une tâche'})}" aria-label="${tr({en:'New task for',fr:'Nouvelle tâche pour le'})} ${dateName(d)}" maxlength="140" autocomplete="off"><button type="submit" aria-label="Add task">+</button></form>
 </article>`;
 }
 
@@ -594,7 +607,8 @@ function streak(){
 function stats(){
  let tot=0,dn=0;
  days.forEach(d=>{const l=state.days[key(d)]||[];tot+=l.length;dn+=l.filter(x=>x.done).length});
- const left=todayNum>LAST?0:LAST-Math.max(todayNum,FIRST)+1;
+ const M=MONTHS[view],left=todayNum>M.to?0:M.to-Math.max(todayNum,M.from)+1;
+ $('sLeftL').textContent=(left===1?tr({en:'day left in ',fr:'jour restant en '}):tr({en:'days left in ',fr:'jours restants en '}))+tr(M.name);
  const pct=tot?Math.round(dn/tot*100):0;
  $('sLeft').textContent=left;$('sDone').textContent=dn;$('sStreak').textContent=streak();
  $('sPct').textContent=pct+'%';$('mPct').style.width=pct+'%';
@@ -609,14 +623,17 @@ function chart(){
  $('bars').innerHTML=days.map(d=>{
   const l=state.days[key(d)]||[],dn=l.filter(x=>x.done).length,p=l.length?Math.round(dn/l.length*100):0;
   if(dn>best){best=dn;bestD=d}if(full(d))doneDays++;
-  return `<a class="b ${d===todayNum?'today':''} ${full(d)?'full':''}" href="#d${d}" title="${tr({en:`December ${d}: ${dn} of ${l.length} done`,fr:`${d} décembre : ${dn} sur ${l.length} faites`})}">${l.length?`<em>${p}%</em>`:''}<div class="tot" style="height:${l.length/max*84}%"><div class="dn" style="height:${l.length?dn/l.length*100:0}%"></div></div></a>`;
+  return `<a class="b ${d===todayNum?'today':''} ${full(d)?'full':''}" href="#d${d}" title="${tr({en:`${dateName(d)}: ${dn} of ${l.length} done`,fr:`${dateName(d)} : ${dn} sur ${l.length} faites`})}">${l.length?`<em>${p}%</em>`:''}<div class="tot" style="height:${l.length/max*84}%"><div class="dn" style="height:${l.length?dn/l.length*100:0}%"></div></div></a>`;
  }).join('');
- $('dlabels').innerHTML=days.map(d=>`<span class="${d===todayNum?'t':''}">${d}</span>`).join('');
+ $('bars').style.setProperty('--n',days.length);$('dlabels').style.setProperty('--n',days.length);
+ $('dlabels').innerHTML=days.map(d=>`<span class="${d===todayNum?'t':''}">${dom(d)}</span>`).join('');
  const sfx=n=>n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th';
- $('chartTitle').innerHTML=best?tr({en:`${doneDays} full ${doneDays===1?'day':'days'} so far, <i>best was the ${bestD}${sfx(bestD)}</i>`,fr:`${doneDays} ${doneDays===1?'journée complète':'journées complètes'} pour l’instant, <i>ton record : le ${bestD}</i>`}):tr({en:'Your December, <i>day by day</i>',fr:'Ton décembre, <i>jour après jour</i>'});
+ $('chartTitle').innerHTML=best?tr({en:`${doneDays} full ${doneDays===1?'day':'days'} so far, <i>best was the ${dom(bestD)}${sfx(dom(bestD))}</i>`,fr:`${doneDays} ${doneDays===1?'journée complète':'journées complètes'} pour l’instant, <i>ton record : le ${dom(bestD)===1?'1er':dom(bestD)}</i>`}):tr({en:`Your ${tr(MONTHS[view].name)}, <i>day by day</i>`,fr:`Ton mois de ${tr(MONTHS[view].name)}, <i>jour après jour</i>`});
 }
 
+function setView(v){if(v===view)return;view=v;days=range(MONTHS[v]);render()}
 function render(){
+ $('months').innerHTML=MONTHS.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i===view}">${tr(m.name).replace(/^./,c=>c.toUpperCase())} <small>${m.year}</small></button>`).join('');
  const show=days.filter(d=>!(state.hidePast&&d<todayNum));
  $('grid').innerHTML=show.map(card).join('');
  $('hidePast').setAttribute('aria-pressed',!!state.hidePast);
@@ -631,7 +648,7 @@ $('pcat').innerHTML=$('moonCat').innerHTML.replace(/<defs>[\s\S]*?<\/defs>/,'');
 function celebrate(d){
  const p=$('party');
  $('pTitle').textContent=pickL(CHEERS);
- $('pMsg').textContent=tr({en:`December ${d}. `,fr:`${d} décembre. `})+pickL(MSGS);
+ $('pMsg').textContent=dateName(d)+'. '+pickL(MSGS);
  p.classList.add('show');
  celebrate.cat&&celebrate.cat();
  queueLook();
@@ -652,6 +669,7 @@ let undoBuf=null,toastT;
 function toast(msg){$('tMsg').textContent=msg;$('toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').classList.remove('show');undoBuf=null},5000)}
 
 const grid=$('grid');
+$('months').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setView(+b.dataset.m);$('months').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
 grid.addEventListener('pointerdown',e=>{const c=e.target.closest('.day');if(c)pickDay(+c.dataset.d)});
 grid.addEventListener('focusin',e=>{const c=e.target.closest('.day');if(c&&+c.dataset.d!==selDay)pickDay(+c.dataset.d)});
 $('bars').addEventListener('click',e=>{const b=e.target.closest('a.b');if(b)pickDay(+b.getAttribute('href').slice(2))});
@@ -705,7 +723,7 @@ grid.addEventListener('focusout',e=>{
 $('undo').addEventListener('click',()=>{
  if(!undoBuf)return;if(undoBuf.restore){undoBuf.restore();undoBuf=null;$('toast').classList.remove('show');return}list(undoBuf.d).splice(undoBuf.i,0,undoBuf.item);save();rerenderDay(undoBuf.d);undoBuf=null;$('toast').classList.remove('show');
 });
-$('goToday').addEventListener('click',()=>{const el=$('d'+todayNum)||$('d'+FIRST);if(!el)return;pickDay(+el.dataset.d);el.scrollIntoView({behavior:'smooth',block:'start'});const i=el.querySelector('input');i&&i.focus({preventScroll:true})});
+$('goToday').addEventListener('click',()=>{setView(monthOf(todayNum));const el=$('d'+todayNum)||$('d'+MONTHS[view].from);if(!el)return;pickDay(+el.dataset.d);el.scrollIntoView({behavior:'smooth',block:'start'});const i=el.querySelector('input');i&&i.focus({preventScroll:true})});
 $('hidePast').addEventListener('click',()=>{state.hidePast=!state.hidePast;save();render()});
 
 // ---- eyes that follow the pointer ----
@@ -953,11 +971,14 @@ moonBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preven
 }
 
 // footer message that changes with the date
-function footMsg(){const d=Math.min(Math.max(todayNum,1),32);
+function footMsg(){const d=Math.min(Math.max(todayNum,1),63);
  $('footMsg').textContent=d<=13?tr({en:'Almost there. Only a few days of the year left, so make them count.',fr:'Presque fini. Il reste quelques jours dans l’année, fais-les compter.'})
   :d<=16?tr({en:'You are already halfway through December. Keep going.',fr:'Tu es déjà à la moitié de décembre. Continue.'})
   :d<=30?tr({en:'Happy New Year is coming. Be happy, you made it this far.',fr:'La nouvelle année arrive. Sois heureuse, tu es arrivée jusqu’ici.'})
   :d===31?tr({en:'Happy New Year! Be proud and be happy, you made it through 2026.',fr:'Bonne année ! Sois fière et heureuse, tu as traversé 2026.'})
+  :d<=44?tr({en:'Happy New Year! A whole new month of blank pages, all yours.',fr:'Bonne année ! Un mois tout neuf de pages blanches, rien qu’à toi.'})
+  :d<=47?tr({en:'You are already halfway through January. Keep going.',fr:'Tu es déjà à la moitié de janvier. Continue.'})
+  :d<=62?tr({en:'January is almost done. Be proud, you started the year well.',fr:'Janvier est presque fini. Sois fière, tu as bien commencé l’année.'})
   :tr({en:'Happy New Year! Be happy.',fr:'Bonne année ! Sois heureuse.'});}
 footMsg();
 // ---- my own named lists ----
@@ -983,7 +1004,7 @@ footMsg();
   clearTimeout(addItem.t);
   const l=findL(f),inp=f.querySelector('input'),sel=f.querySelector('select'),v=inp.value.trim();if(!v)return;inp.value='';
   const it={id:nextId++,t:v.slice(0,140),done:false};if(+sel.value)it.due=+sel.value;l.items.push(it);sv();rerenderL(l);
-  if(it.due)sayMoon(tr({en:`Noted! “${it.t}” is due December ${it.due}.`,fr:`C’est noté ! « ${it.t} » est pour le ${it.due} décembre.`}),4000);
+  if(it.due)sayMoon(tr({en:`Noted! “${it.t}” is due ${dateName(it.due)}.`,fr:`C’est noté ! « ${it.t} » est pour le ${dateName(it.due)}.`}),4000);
   if(keepFocus){const ni=$('li'+l.id);ni&&ni.focus()}
  }
  lg.addEventListener('submit',e=>{e.preventDefault();addItem(e.target,true)});
@@ -992,7 +1013,7 @@ footMsg();
  lg.addEventListener('change',e=>{const f=e.target.closest('form');if(f&&e.target.classList.contains('duesel')&&ready(f))addItem(f,false)});
  lg.addEventListener('input',e=>{const f=e.target.closest('form');if(!f||e.target.tagName!=='INPUT')return;clearTimeout(addItem.t);if(ready(f))addItem.t=setTimeout(()=>{if(document.body.contains(f)&&ready(f))addItem(f,document.activeElement===e.target)},1500)});
  lg.addEventListener('focusout',e=>{const f=e.target.closest('form');if(f&&document.body.contains(f)&&e.target.tagName==='INPUT'&&ready(f)&&!f.contains(e.relatedTarget))addItem(f,false)});
- lg.addEventListener('change',e=>{if(!e.target.classList.contains('duesel')||e.target.closest('form'))return;const l=findL(e.target),it=l.items.find(x=>x.id===+e.target.closest('li').dataset.id);if(+e.target.value)it.due=+e.target.value;else delete it.due;sv();rerenderL(l);if(it.due)sayMoon(tr({en:`Noted! “${it.t}” is due December ${it.due}.`,fr:`C’est noté ! « ${it.t} » est pour le ${it.due} décembre.`}),4000)});
+ lg.addEventListener('change',e=>{if(!e.target.classList.contains('duesel')||e.target.closest('form'))return;const l=findL(e.target),it=l.items.find(x=>x.id===+e.target.closest('li').dataset.id);if(+e.target.value)it.due=+e.target.value;else delete it.due;sv();rerenderL(l);if(it.due)sayMoon(tr({en:`Noted! “${it.t}” is due ${dateName(it.due)}.`,fr:`C’est noté ! « ${it.t} » est pour le ${dateName(it.due)}.`}),4000)});
  lg.addEventListener('change',e=>{if(!e.target.classList.contains('ck'))return;const l=findL(e.target),id=+e.target.closest('li').dataset.id,it=l.items.find(x=>x.id===id),was=l.items.every(x=>x.done);it.done=e.target.checked;sv();rerenderL(l);
   if(e.target.checked){pulse('wink',900);if(!was&&l.items.every(x=>x.done))sayMoon(tr({en:`“${l.name}” is all done. Well done!`,fr:`« ${l.name} » est terminée. Bravo !`,mix:`“${l.name}” is all done. Bravo 3lik!`}),4500)}});
  lg.addEventListener('click',e=>{
